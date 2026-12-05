@@ -362,6 +362,17 @@
 
 </div>
 
+<div class="panel" id="place" style="margin:16px 0" hidden>
+  <h2 class="ttl">Lấy ảnh từ link địa điểm</h2>
+  <div class="row">
+    <input type="text" id="purl" placeholder="Dán link địa điểm Google Maps (cả maps.app.goo.gl)" aria-label="Link địa điểm">
+    <input type="number" id="pmax" value="500" min="1" max="5000" style="width:6em" title="Số ảnh tối đa mỗi mục" aria-label="Số ảnh tối đa mỗi mục">
+    <button id="pgo" class="pri">Lấy ảnh</button>
+  </div>
+  <p id="pst" role="status"></p>
+  <div class="bar" id="pcats"></div>
+</div>
+
 <div class="grid sm" id="grid" hidden></div>
 <div class="empty" id="empty"><div class="empty-in">
   <strong>Chưa có ảnh nào</strong>
@@ -968,6 +979,50 @@ document.getElementById('clr').onclick=()=>{
   count.textContent=''; drawLines(); ta.focus();
 };
 sz.onchange=()=>{ if(!grid.hidden) render(); };
+
+/* ---------- ảnh từ link địa điểm: chỉ khi chạy bằng local.py ---------- */
+if(location.hostname==='localhost' || location.hostname==='127.0.0.1'){
+  const $=id=>document.getElementById(id), box=$('place'), st=$('pst'), cats=$('pcats'), btn=$('pgo');
+  box.hidden=false;
+  const show=urls=>{ ta.value=urls.join('\n'); render(); };
+  const chip=(name,urls)=>{
+    const b=document.createElement('button'); b.textContent=name+' ('+urls().length+')';
+    b.title='Hiện ảnh mục này'; b.onclick=()=>show(urls());
+    const c=document.createElement('button'); c.textContent='⧉'; c.title='Copy tất cả link mục '+name;
+    c.setAttribute('aria-label',c.title);
+    c.onclick=()=>copy(urls().join('\n')).then(ok=>{ c.textContent=ok?'✓':'✗'; setTimeout(()=>c.textContent='⧉',900); });
+    const w=document.createElement('span'); w.append(b,c); return w;
+  };
+  btn.onclick=async()=>{
+    const url=($('purl').value.match(/https:\/\/\S+/)||[''])[0];
+    if(!url){ st.textContent='Dán link địa điểm vào ô trên.'; return; }
+    btn.disabled=true; cats.replaceChildren(); st.textContent='Đang mở địa điểm…';
+    const all=new Set(), miss=[]; let total=0, n=0, end=false;
+    const on=m=>{
+      if(m.names) total=m.names.length;
+      if(m.reading) st.textContent='Đang đọc mục '+m.reading+' ('+(++n)+'/'+total+')…';
+      if(m.cat){ m.urls.forEach(u=>all.add(u)); cats.append(chip(m.cat,()=>m.urls)); }
+      if(m.skipped) miss.push(m.skipped);
+      if(m.error){ end=true; st.textContent='Lỗi: '+m.error; }
+      if(m.done){ end=true; st.textContent='Xong: '+all.size+' ảnh (đã gộp trùng). Bấm một mục để xem.'+(miss.length?' Không mở được mục: '+miss.join(', ')+' — bấm Lấy ảnh lại.':''); }
+    };
+    try{
+      const r=await fetch('/place?url='+encodeURIComponent(url)+'&max='+(+$('pmax').value||500),{headers:{'X-GPV':'1'}});
+      if(!r.ok) throw new Error(await r.text() || r.status);
+      const rd=r.body.getReader(), dec=new TextDecoder(); let buf='';
+      for(;;){
+        const {value,done}=await rd.read(); if(done) break;
+        buf+=dec.decode(value,{stream:true});
+        const lines=buf.split('\n'); buf=lines.pop();
+        lines.forEach(l=>on(JSON.parse(l)));
+      }
+      if(!end) st.textContent='Kết nối bị ngắt giữa chừng.';
+    }catch(e){ st.textContent='Lỗi: '+e.message; }
+    if(all.size){ cats.prepend(chip('Gộp mọi mục',()=>[...all])); show([...all]); }
+    btn.disabled=false;
+  };
+  $('purl').addEventListener('keydown',e=>{ if(e.key==='Enter' && !btn.disabled) btn.onclick(); });
+}
 
 /* ---------- tải ảnh ---------- */
 // Kéo bản gốc (lh3 =s0, Street View w=SV_MAX_W) về thành blob rồi lưu: a[download] bị bỏ qua với link khác origin.

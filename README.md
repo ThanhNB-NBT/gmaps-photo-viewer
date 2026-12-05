@@ -295,3 +295,11 @@ Khung trải hết bề ngang màn, lưới tự thêm cột: 1 cột ở 375px,
 Cuối `index.html` có khối `console.assert` chạy mỗi lần mở trang: tách link cho cả ba dạng,
 gộp trùng, tách toạ độ (kể cả bẫy `@` vs `!3d`), và điều kiện xin token mới.
 Mở DevTools Console — im lặng là đạt.
+
+## Lấy ảnh mọi mục từ link địa điểm (chạy trên máy mình)
+
+1. `pip install playwright` (dùng Edge có sẵn).
+2. `python local.py login`: đăng nhập Google (nên dùng tài khoản phụ) rồi đóng cửa sổ Edge đó.
+3. Bấm đúp `local.bat`, dán link địa điểm, bấm **Lấy ảnh**.
+
+Chưa đăng nhập thì Google chỉ cho 10 ảnh và không có mục. Video bị bỏ qua. Google đổi giao diện thì phải sửa `local.py`.
