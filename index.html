@@ -1035,7 +1035,7 @@ async function mapsGrab(site){
     if(!ids.size) throw new Error('Không lấy được ảnh nào.');
     const a=document.createElement('a');
     a.href=site+'#anh='+encodeURIComponent(JSON.stringify({ids:[...ids.keys()],cats}));
-    a.target='_blank'; a.rel='noopener'; a.textContent='Mở trang xem ảnh';
+    a.textContent='Mở trang xem ảnh';
     a.style.cssText='display:block;margin:8px 0;font-weight:700;color:#0f6e72';
     msg.textContent='Xong: '+ids.size+' ảnh.'
       +(miss.length ? ' Không mở được mục: '+miss.join(', ')+'.' : '')
