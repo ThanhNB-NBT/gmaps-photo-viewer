@@ -296,10 +296,8 @@ Cuối `index.html` có khối `console.assert` chạy mỗi lần mở trang: t
 gộp trùng, tách toạ độ (kể cả bẫy `@` vs `!3d`), và điều kiện xin token mới.
 Mở DevTools Console — im lặng là đạt.
 
-## Lấy ảnh mọi mục từ link địa điểm (chạy trên máy mình)
+## Lấy ảnh mọi mục của một địa điểm
 
-1. `pip install playwright` (dùng Edge có sẵn).
-2. `python local.py login`: đăng nhập Google (nên dùng tài khoản phụ) rồi đóng cửa sổ Edge đó.
-3. Bấm đúp `local.bat`, dán link địa điểm, bấm **Lấy ảnh**.
-
-Chưa đăng nhập thì Google chỉ cho 10 ảnh và không có mục. Video bị bỏ qua. Google đổi giao diện thì phải sửa `local.py`.
+Kéo nút **⬇ Lấy ảnh địa điểm** trên trang lên thanh dấu trang, mở địa điểm trên Google Maps rồi bấm nút.
+Xong thì bấm **Mở trang xem ảnh**. Cần đăng nhập Google trên Maps, không thì chỉ được khoảng 10 ảnh và không có mục.
+Video bị bỏ qua. Google đổi giao diện thì phải sửa `mapsGrab` trong `index.html`.
