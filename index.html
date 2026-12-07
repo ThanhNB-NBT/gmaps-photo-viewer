@@ -1087,7 +1087,7 @@ async function saveUrl(u,name){
 // fbrelay.py trên máy nhà vì FB chặn IP Cloudflare). Để trống = TikTok gọi thẳng tikwm, FB quay về bookmarklet.
 const VIDEO_PROXY='https://gmaps-tiktok.novelnbt.workers.dev';
 
-// Video Google Maps khi KHÔNG có Worker (có Worker thì đi qua Worker như TikTok, để đặt được tên file).
+// Video Google Maps: luôn tải thẳng từ Google, không qua Worker (xem download()).
 // Video người dùng đăng lên Google Maps dùng chung kiểu id lh3 với ảnh. Thêm "=dv" thì lh3 chuyển (302) sang
 // file mp4 GỐC trên drum.usercontent.google.com, tự trả Content-Disposition: attachment -> trình duyệt tải thẳng,
 // không cần Worker. (=m18 cũng ra mp4 nhưng chỉ 360p và link googlevideo khoá theo IP người mở.)
@@ -1108,6 +1108,9 @@ async function download(){
   if(!p){ say('Dán link chia sẻ của TikTok, Facebook, YouTube, Instagram hoặc link video Google Maps.','bad',dlOut); return; }
   // YouTube/Instagram chỉ tải được qua Worker + máy nhà (yt-dlp trong fbrelay.py): hai bên chặn mọi trang khác đọc video.
   if((p==='youtube' || p==='instagram') && !VIDEO_PROXY){ say('Tải YouTube/Instagram cần Worker (xem README).','bad',dlOut); return; }
+  // Google Maps luôn tải thẳng từ Google, KHÔNG qua Worker: cả file video chảy qua Cloudflare thì mạng nhà ở VN
+  // (đường tới IP Cloudflare mất gói nặng) phải bật VPN mới tải nổi. Đổi lại tên file do Google đặt.
+  if(p==='gmaps') return gmapsVideo(u);
   if(VIDEO_PROXY){
     // Để trình duyệt tự tải (Worker trả Content-Disposition: attachment): có tiến độ + tốc độ ở thanh
     // tải xuống và ghi ra đĩa ngay khi dữ liệu về, thay vì kéo hết vào RAM rồi mới lưu — trước đây nhìn
@@ -1133,7 +1136,6 @@ async function download(){
     say('Đã chuyển cho trình duyệt tải — xem tiến độ ở thanh tải xuống. Nếu mở ra tab báo lỗi thì đọc lỗi ở tab đó.','note',dlOut);
     return;
   }
-  if(p==='gmaps') return gmapsVideo(u);  // không Worker: tải thẳng, tên file do Google đặt
   if(p==='facebook'){
     fbHelp.open=true;
     say('Facebook không cho trang khác lấy video. Mở link rồi bấm nút "⬇ Tải video FB" trên thanh dấu trang (xem hướng dẫn bên dưới).','note',dlOut);

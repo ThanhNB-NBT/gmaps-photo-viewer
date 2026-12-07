@@ -94,8 +94,8 @@ Dán link lấy từ nút **Chia sẻ → Sao chép liên kết** vào ô *Tải
   video chỉ lấy video đầu. Story và tài khoản riêng tư cần đăng nhập nên không tải được.
 
 - **Video Google Maps**: dán link Maps đang mở video (hoặc link lh3 của nó) vào cùng ô *Tải từ link*.
-  Thêm `=dv` vào id lh3 thì Google chuyển sang file **mp4 gốc**. Có Worker thì tải qua Worker (để đặt được tên
-  file); không có thì trình duyệt tải thẳng, tên do Google đặt. Link của ảnh thì báo "là ảnh, không phải video".
+  Thêm `=dv` vào id lh3 thì Google chuyển sang file **mp4 gốc**. Luôn tải thẳng từ Google, không qua
+  Worker (qua Cloudflare thì mạng nhà ở VN phải bật VPN mới tải nổi); đổi lại tên file do Google đặt, ô *Tên file* không áp dụng. Link của ảnh thì báo "là ảnh, không phải video".
   (`=m18` cũng ra mp4 nhưng chỉ 360p, link khoá theo IP.)
 
 Ô **Tên file** dưới ô link: điền thì file tải về mang tên đó (có dấu tiếng Việt được, tự thêm `.mp4`, ký tự
