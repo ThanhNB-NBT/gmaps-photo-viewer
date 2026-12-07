@@ -162,7 +162,6 @@
   .tok{margin-top:10px;font-size:12.5px;color:var(--mut)}
   .tok summary{cursor:pointer;width:fit-content;border-radius:4px}
   .tok .row{margin-top:8px}
-  #murlf{margin-top:8px}
   .tok input{flex:0 1 180px;font-size:13px;padding:7px 10px}
   .tok button{padding:7px 12px;font-size:13px}
   .tok p{margin:8px 0 0;line-height:1.5;max-width:70ch}
@@ -189,12 +188,6 @@
   .empty-in strong{display:block;color:var(--ink);font-size:15px;font-weight:600}
   .empty-in ol{margin:8px 0 10px;padding-left:20px}
   .empty-in a{color:var(--water);font-weight:500}
-  #mempty{padding:28px 16px}
-  #mempty .empty-in{max-width:76ch}
-  #mempty h4{margin:14px 0 4px;color:var(--mut);font-size:12.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase}
-  #mempty p{margin:0}
-  #mempty ul{margin:0;padding-left:20px}
-  #mempty li{margin:3px 0}
 
   /* ---------- hướng dẫn: bảng chú giải của tấm bản đồ ---------- */
   .guide{max-width:1180px;margin:0 auto}
@@ -255,45 +248,6 @@
     white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:color .15s}
   .u:hover{color:var(--ink)}
   .u.ok{color:var(--water)}
-  #mgrid .box img{object-fit:contain;cursor:default}
-  #mgrid .foot input{flex:1;min-width:0;border:0;background:transparent;padding:9px 4px 9px 12px;font:inherit;color:var(--ink)}
-  #mdrop.drag{outline:2px dashed var(--water)}
-  #mgrid .mck{position:absolute;top:8px;right:8px;z-index:1;width:22px;height:22px;margin:0;accent-color:var(--water);cursor:pointer}
-  #mgrid .card:not(:has(.mck:checked)) img{opacity:.3}
-  #gemk{height:auto;margin-top:8px;padding:8px 10px;font:12px ui-monospace,Consolas,monospace;border:1px solid var(--line);
-    border-radius:9px;background:var(--sunk);color:var(--ink);resize:vertical}
-  #gemk:not(:focus){-webkit-text-security:disc}   /* key hiện chữ chỉ lúc đang sửa */
-  #gemu{margin-top:8px;font-variant-numeric:tabular-nums;line-height:1.6}
-  #udrop.drag{outline:2px dashed var(--water)}
-  #uhd{margin-top:22px}
-  #uhd summary{cursor:pointer;width:fit-content;color:var(--mut);font-weight:600}
-  #uhd .uid{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 8px;font-size:13px}
-  #uhd .uid button{padding:5px 11px;font-size:13px}
-  #uidf{display:flex;gap:6px}
-  #uidin{width:180px;font-size:13px;padding:6px 10px;text-transform:uppercase}
-  #uidin::placeholder{text-transform:none}
-  #uidmsg:empty{display:none}
-  .ucp{flex:1;min-width:0;padding:9px 12px;border:0;background:transparent;color:var(--water);text-align:left;
-    font:600 12.5px var(--ui);cursor:copy;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .ucp:not(:disabled):hover{background:var(--wash)}
-  .ucp:disabled{color:var(--mut);font-weight:400;cursor:default}
-  .ucp.bad{color:var(--pin)}
-  .ut .box{display:block}   /* box ở đây là thẻ a: inline thì aspect-ratio vô tác dụng, ảnh đẩy nút copy ra ngoài */
-  .ut:not(.done) .box img{opacity:.5}
-  .ut{position:relative}
-  .ut .x.cp{position:absolute;top:8px;right:8px;z-index:1;width:28px;height:28px;background:rgba(0,0,0,.62);color:#fff}
-  .ut .x.cp.ok{background:var(--water);color:var(--water-fg)}
-  .ut:not(.done) .x.cp{display:none}
-  .ut.cpd .ucp::before{content:'✓ ';color:var(--water)}
-  .ut.cpl{border-color:var(--water);box-shadow:0 0 0 3px var(--water)}
-  /* Trỏ chuột: tên đầy đủ (xuống dòng được) + cỡ ảnh, phủ dải dưới ảnh. */
-  .ut .st.dim{inset:auto 0 0 0;display:block;border-radius:0;padding:6px 10px;white-space:pre-line;
-    overflow-wrap:anywhere;line-height:1.35;text-align:left;background:rgba(0,0,0,.72)}
-  /* 165px: màn ~1780px từ 11 xuống 10 ảnh/hàng, cho tên ảnh thêm chỗ. */
-  #ucopy{margin-top:18px;padding:10px 18px}
-  #ucopy+#ulist{margin-top:12px}
-  #ulist,#uhl{grid-template-columns:repeat(auto-fill,minmax(165px,1fr))}
-  @media (max-width:560px){ #ulist,#uhl{grid-template-columns:repeat(2,1fr)} }
 </style>
 </head>
 <body>
@@ -302,8 +256,6 @@
   <nav class="tabs" aria-label="Chức năng">
     <a href="#maps">Ảnh &amp; địa chỉ</a>
     <a href="#video">Video</a>
-    <a href="#menu">Menu PDF</a>
-    <a href="#up">Up ảnh</a>
     <a href="#guide">Hướng dẫn</a>
   </nav>
   <button id="theme" title="Đổi giao diện"></button>
@@ -366,7 +318,7 @@
   <h2 class="ttl">Lấy ảnh mọi mục của một địa điểm</h2>
   <p class="lead">Kéo nút <a id="mapsbm" class="bm" href="#">⬇ Lấy ảnh địa điểm</a> lên thanh dấu trang (làm một lần).
     Sau đó mở địa điểm trên Google Maps rồi bấm nút đó. Cần đăng nhập Google trên Maps, không thì chỉ được
-    khoảng 10 ảnh. Mọi thứ chạy trong trình duyệt của bạn.</p>
+    khoảng 10 ảnh. Ảnh hiện dần ngay trên trang Maps, copy link ở đó luôn. Mọi thứ chạy trong trình duyệt của bạn.</p>
   <div class="bar" id="pcats" hidden></div>
 </div>
 
@@ -425,114 +377,10 @@
 <div class="vids" id="vids"></div>
 </section>
 
-<section data-tab="menu" hidden>
-<div class="panel" id="mdrop">
-  <h2 class="ttl">Tách ảnh món từ menu PDF</h2>
-  <p class="lead">Chọn một hay nhiều file, hoặc dán link PDF menu: trang tự cắt ảnh từng món, điền tên món, rồi tải về hay tạo link.
-    Ảnh chụp menu (chọn được nhiều ảnh, gộp thành một menu) thì để Gemini / Claude đọc món và giá.</p>
-  <div class="bar">
-    <button id="mpick" class="pri">Chọn PDF / ảnh menu…</button>
-    <input type="file" id="mf" accept="application/pdf,image/*" multiple hidden>
-    <button id="mall" hidden></button>
-    <button id="mup" hidden></button>
-    <button id="msel" hidden></button>
-    <button id="mdrop0" hidden>Bỏ chọn ảnh chưa có tên</button>
-    <button id="mai" hidden title="Copy câu lệnh làm nét, dán vào Gemini hoặc ChatGPT kèm các ảnh ghi “mờ” (Claude không xuất được ảnh)"></button>
-    <button id="mjson" hidden></button>
-    <button id="mgem" hidden title="Gửi từng trang PDF / ảnh menu cho Gemini: điền tên món dưới ảnh và viết lại JSON menu"></button>
-  </div>
-  <form class="row" id="murlf">
-    <input type="text" id="murl" inputmode="url" spellcheck="false" placeholder="…hoặc dán link PDF (https://…/menu.pdf)" aria-label="Link file PDF">
-    <button>Mở link</button>
-  </form>
-  <p class="hint" id="mhint" aria-live="polite">Kéo thả file PDF vào khung này cũng được.</p>
-  <details class="tok" id="mkeyd">
-    <summary>Khoá máy chủ ảnh (để tạo link)</summary>
-    <div class="row"><input type="password" id="mkey" spellcheck="false" autocomplete="off" aria-label="Khoá máy chủ ảnh"></div>
-    <p>Chỉ cần cho nút Tạo link 7 ngày. Khoá lưu trong trình duyệt này, không nằm trong trang.</p>
-  </details>
-  <details class="tok" id="gemd">
-    <summary>Gemini / Claude (tuỳ chọn): đọc tên món, viết menu</summary>
-    <p>Mỗi dòng một API key: Gemini (<code>AIza…</code>, lấy ở <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">aistudio.google.com/apikey</a>)
-      hoặc Claude (<code>sk-ant-…</code>, lấy ở <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener noreferrer">console.anthropic.com</a>, tính tiền theo token).
-      Trộn hai loại được; model chọn bên dưới quyết định dùng loại nào. Nhiều key thì trang tự xoay sang key khác khi một key hết lượt. Không dùng thì để trống.</p>
-    <textarea id="gemk" rows="3" spellcheck="false" autocomplete="off" wrap="off" placeholder="AIza… hoặc sk-ant-…" aria-label="API key Gemini hoặc Claude, mỗi dòng một key"></textarea>
-    <div class="row"><select id="gemm" aria-label="Model"></select></div>
-    <div id="gemu" aria-live="polite"></div>
-    <p>Lượt đếm trong trình duyệt này, so với hạn mức free tier ước tính (Google không cho xem số lượt còn lại);
-      đặt lại lúc 0h giờ Mỹ (15h hoặc 16h giờ VN). Số chính xác:
-      <a href="https://aistudio.google.com/rate-limit" target="_blank" rel="noopener noreferrer">aistudio.google.com/rate-limit</a>.
-      Với Claude, số tiền là ước tính theo token trả về (xem chính xác ở console.anthropic.com).
-      Key lưu trong trình duyệt này và chỉ gửi tới Google hoặc Anthropic.</p>
-  </details>
-</div>
-<div class="empty" id="mempty"><div class="empty-in">
-  <strong>Chưa có menu nào</strong>
-  <ol>
-    <li>Đưa menu vào: bấm <b>Chọn file PDF…</b> (chọn được nhiều file một lúc), kéo thả file vào khung trên, hoặc dán link PDF rồi bấm <b>Mở link</b>.</li>
-    <li>Trang tự cắt ảnh từng món và điền tên món in cạnh ảnh. Tên sai hay còn trống thì sửa ngay trong ô dưới ảnh.</li>
-    <li>Bỏ tích ảnh không cần (ảnh trang trí, ảnh ghép nhiều món), rồi tải về hoặc tạo link.</li>
-  </ol>
-  <h4>Các nút hiện ra sau khi đọc xong</h4>
-  <ul>
-    <li><b>Tải … ảnh đã chọn</b>: từ 6 ảnh trở lên gói thành một file zip kèm bảng kê CSV. Tên file gồm trang, mục
-      và tên món, ví dụ <code>p23_pizza_pizza-hai-san.jpg</code>. Nút ↓ dưới ảnh tải riêng ảnh đó.</li>
-    <li><b>Bỏ chọn ảnh chưa có tên</b>: loại nhanh ảnh trang trí, vì ảnh món thường có tên in kèm.</li>
-    <li><b>Tải JSON menu</b>: mục, tên món, mô tả và giá đọc từ chữ trong PDF. Không dùng AI nên cần rà lại.</li>
-    <li><b>Gemini đọc tên món + viết menu</b>: chỉ hiện khi đã điền key ở mục Gemini. Mỗi trang PDF tốn một lượt:
-      Gemini điền tên món dưới ảnh và viết lại JSON menu, đọc được cả PDF dạng scan.</li>
-    <li><b>Tạo link 7 ngày</b>: đưa ảnh đã chọn lên máy chủ riêng, mỗi ảnh ra một link công khai để gửi cho CDN hay
-      bên thứ 3. Link tự hết hạn và ảnh tự xoá sau 7 ngày. Cần khoá máy chủ ảnh.</li>
-    <li><b>Copy prompt làm nét</b>: chỉ hiện khi có ảnh ghi “mờ” ở góc (ảnh gốc trong PDF quá nhỏ). Tải các ảnh đó,
-      dán prompt kèm ảnh vào Gemini hoặc ChatGPT để AI làm nét. Claude không trả lại ảnh nên không dùng được.</li>
-  </ul>
-  <h4>Mở bằng link PDF</h4>
-  <p>Có website cho tải thẳng, có website chặn trang khác đọc file. Gặp website chặn, trang báo một dòng kèm nút mở
-    link ở tab mới: tải PDF về máy rồi bấm Chọn file PDF… hoặc kéo thả vào khung trên.</p>
-  <h4>Dữ liệu đi đâu</h4>
-  <p>Menu (chọn từ máy hay mở bằng link) chỉ xử lý trong trình duyệt, không gửi đi đâu. Chỉ ảnh bạn bấm Tạo link mới
-    được lưu trên máy chủ riêng, trong 7 ngày.</p>
-</div></div>
-<div class="grid" id="mgrid"></div>
-</section>
-
-<section data-tab="up" hidden>
-<div class="panel" id="udrop">
-  <h2 class="ttl">Up ảnh lấy link</h2>
-  <p class="lead">Kéo thả, dán (Ctrl+V) hoặc chọn ảnh: ảnh tự lên máy chủ riêng, mỗi ảnh ra một link công khai sống 7 ngày. Bấm <b>tên ảnh</b> hoặc icon copy dưới ảnh để copy link, bấm ảnh để mở, rê chuột lên ảnh xem cỡ và hạn.</p>
-  <div class="bar">
-    <button id="upick" class="pri">Chọn ảnh…</button>
-    <input type="file" id="uf" accept="image/*" multiple hidden>
-  </div>
-  <p class="hint" id="uhint" aria-live="polite">PNG, WebP… được đổi sang JPEG trước khi tải lên; ảnh trên 10 MB được thu nhỏ.</p>
-  <details class="tok" id="ukeyd">
-    <summary>Khoá máy chủ ảnh</summary>
-    <div class="row"><input type="password" id="ukey" spellcheck="false" autocomplete="off" aria-label="Khoá máy chủ ảnh"></div>
-    <p>Dùng chung với tab Menu PDF. Khoá lưu trong trình duyệt này, không nằm trong trang.</p>
-  </details>
-</div>
-<!-- Nút ngay trên lưới ảnh vừa up, màu chính: đặt trong thanh trên kia thì dễ bị bỏ qua. -->
-<button id="ucopy" class="pri" hidden>Copy tất cả link</button>
-<ul class="grid sm" id="ulist"></ul>
-<details id="uhd">
-  <summary id="uhs"></summary>
-  <p class="hint">Lưu trong trình duyệt này và theo <b>mã lịch sử</b> trên máy chủ ảnh: sang máy khác nhập mã là xem lại được.
-    Ảnh quá 7 ngày tự biến mất khỏi danh sách.</p>
-  <div class="uid">
-    <span>Mã của bạn: <b id="uidv"></b></span>
-    <button id="uidcp" type="button">Copy mã</button>
-    <form id="uidf"><input id="uidin" placeholder="Nhập mã từ máy khác" autocomplete="off" spellcheck="false" aria-label="Mã lịch sử"><button>Mở</button></form>
-    <button id="uhclr" type="button">Xoá lịch sử</button>
-  </div>
-  <p class="hint" id="uidmsg" aria-live="polite"></p>
-  <ul class="grid sm" id="uhl"></ul>
-</details>
-</section>
-
 <section data-tab="guide" class="guide" hidden>
 <p class="eyebrow">Chú giải</p>
 <h2>Trang này làm được gì</h2>
-<p class="lead">Năm công cụ trong một file HTML: không cài đặt, không tài khoản. Mỗi công cụ bắt đầu
+<p class="lead">Bốn công cụ trong một file HTML: không cài đặt, không tài khoản. Mỗi công cụ bắt đầu
   bằng việc dán một đường link hoặc chọn file.</p>
 
 <div class="legend">
@@ -624,30 +472,6 @@
   </ul>
   <a class="go" href="#video">Mở Video</a>
 </article>
-
-<article class="lg">
-  <h3><span class="pin" aria-hidden="true">5</span>Cắt ảnh món từ menu PDF</h3>
-  <p>Đưa vào file menu PDF, trang cắt ra ảnh từng món kèm tên món in cạnh ảnh, để tải về hoặc gửi link.</p>
-  <h4>Cách làm</h4>
-  <ol>
-    <li>Sang tab Menu PDF, bấm <b>Chọn file PDF…</b>, kéo thả file vào khung, hoặc dán link PDF rồi bấm <b>Mở link</b>.</li>
-    <li>Rà tên món trong ô dưới mỗi ảnh, sửa chỗ sai. Bỏ tích ảnh trang trí, ảnh ghép nhiều món.</li>
-    <li>Bấm <b>Tải … ảnh đã chọn</b> (từ 6 ảnh gói thành zip kèm bảng kê CSV) hoặc <b>Tạo link 7 ngày</b>.</li>
-  </ol>
-  <h4>Còn làm được</h4>
-  <ul>
-    <li><b>Bỏ chọn ảnh chưa có tên</b>: loại nhanh ảnh trang trí.</li>
-    <li><b>Tải JSON menu</b>: mục, tên món, mô tả và giá đọc từ chữ trong PDF, không dùng AI.</li>
-    <li><b>Tạo link 7 ngày</b>: mỗi ảnh ra một link công khai, hết hạn sau 7 ngày. Cần khoá máy chủ ảnh.</li>
-    <li><b>Copy prompt làm nét</b>: với ảnh ghi “mờ”, dán prompt kèm ảnh vào Gemini hoặc ChatGPT để AI làm nét.</li>
-  </ul>
-  <h4>Lưu ý</h4>
-  <ul>
-    <li>Chỉ đọc được PDF có chữ thật. Menu scan thành ảnh thì không có tên món, không có JSON.</li>
-    <li>Nhiều website chặn trang khác đọc file: trang báo một dòng, bạn mở link ở tab mới, tải PDF về rồi chọn file.</li>
-  </ul>
-  <a class="go" href="#menu">Mở Menu PDF</a>
-</article>
 </div>
 
 <div class="notes">
@@ -660,18 +484,16 @@
   <div>
     <h3>Dữ liệu của bạn đi đâu</h3>
     <ul>
-      <li>Xem ảnh, xem video trong máy và đọc menu PDF chạy hoàn toàn trong trình duyệt.</li>
+      <li>Xem ảnh và xem video trong máy chạy hoàn toàn trong trình duyệt.</li>
       <li>Tra địa chỉ gửi toạ độ tới gis.vn.</li>
       <li>Tải video gửi đường link tới tikwm.com (TikTok) hoặc máy chủ chuyển tiếp của trang; không nơi nào lưu lại.</li>
-      <li>Ảnh menu chỉ lên máy chủ của trang khi bạn bấm Tạo link, và tự xoá sau 7 ngày.</li>
-      <li>Trình duyệt chỉ nhớ: chế độ sáng/tối, token gis.vn, khoá máy chủ ảnh và khoá AI đọc menu (nếu bạn nhập),
-        cùng danh sách link ảnh đã up (tự bỏ sau 7 ngày, xoá được bằng nút Xoá lịch sử).</li>
+      <li>Trình duyệt chỉ nhớ: chế độ sáng/tối và token gis.vn.</li>
     </ul>
   </div>
   <div>
     <h3>Mẹo</h3>
     <ul>
-      <li>Tab nằm trên địa chỉ trang, nên gửi link kèm <code>#video</code>, <code>#menu</code> hay <code>#guide</code> là người nhận mở đúng tab.</li>
+      <li>Tab nằm trên địa chỉ trang, nên gửi link kèm <code>#video</code> hay <code>#guide</code> là người nhận mở đúng tab.</li>
       <li>Nút ở góc phải đổi giao diện sáng/tối; không chọn thì theo máy.</li>
     </ul>
   </div>
@@ -807,7 +629,7 @@ sysDark.addEventListener('change',()=>{ if(!root.hasAttribute('data-theme')) app
 // Tab nằm trong #hash: Back/Forward và chia sẻ link đều ra đúng tab, không cần lưu gì.
 // Không có phần tử nào mang id "maps"/"video" nên đổi hash không làm trang nhảy cuộn.
 function showTab(){
-  const t = {'#video':'video','#menu':'menu','#up':'up','#guide':'guide'}[location.hash] || 'maps';
+  const t = {'#video':'video','#guide':'guide'}[location.hash] || 'maps';
   document.querySelectorAll('[data-tab]').forEach(s=>s.hidden = s.dataset.tab!==t);
   document.querySelectorAll('.tabs a').forEach(a=>a.hash==='#'+t
     ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
@@ -989,58 +811,87 @@ async function mapsGrab(site){
   const max=+prompt('Lấy tối đa bao nhiêu ảnh mỗi mục?','500');
   if(!(max>0)) return;
   window.__gpv=true;
-  const box=document.createElement('div'), msg=document.createElement('div'), stop=document.createElement('button');
-  box.id='gpvbox'; box.setAttribute('role','status');
-  box.style.cssText='position:fixed;right:16px;top:16px;z-index:2147483647;background:#fff;color:#111;border:2px solid #0f6e72;border-radius:10px;padding:12px 16px;font:15px sans-serif;max-width:320px';
-  stop.textContent='Dừng'; stop.style.cssText='margin-top:8px;padding:4px 12px';
+  document.getElementById('gpvbox')?.remove();
+  // Bảng kết quả nằm ngay trên Maps: ảnh hiện dần trong lúc lấy, không phải rời trang.
+  const el=(t,css,txt)=>{ const e=document.createElement(t); if(css) e.style.cssText=css; if(txt!=null) e.textContent=txt; return e; };
+  const BTN='padding:4px 10px;border:1px solid #0f6e72;border-radius:6px;background:#fff;color:#0f6e72;cursor:pointer;font:13px sans-serif', ON=';background:#0f6e72;color:#fff';
+  const box=el('div','position:fixed;right:16px;top:16px;bottom:16px;width:380px;z-index:2147483647;background:#fff;color:#111;border:2px solid #0f6e72;border-radius:10px;padding:12px;font:14px sans-serif;display:flex;flex-direction:column;gap:8px;box-shadow:0 4px 16px rgba(0,0,0,.25)');
+  box.id='gpvbox';
+  const msg=el('div'), stop=el('button',BTN,'Dừng'), cp=el('button',BTN+ON,'Copy link đang xem'), viewer=el('a','font:13px sans-serif;color:#0f6e72','Mở trang xem ảnh');
+  msg.setAttribute('role','status'); viewer.target='_blank'; viewer.hidden=true;
+  const bar=el('div','display:flex;gap:6px;flex-wrap:wrap;align-items:center'), chips=el('div','display:flex;gap:6px;flex-wrap:wrap');
+  const thumbs=el('div','flex:1;overflow:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;align-content:start');
+  bar.append(stop,cp,viewer); box.append(msg,bar,chips,thumbs); document.body.append(box);
   let halt=false; stop.onclick=()=>{ halt=true; stop.textContent='Đang dừng…'; };
-  box.append(msg,stop); document.body.append(box);
   const finish=()=>{ window.__gpv=false; stop.textContent='Đóng'; stop.onclick=()=>box.remove(); };
-  const until=async f=>{ for(let i=0;i<60;i++){ if(f()) return true; await wait(250); } return false; };
+  const ids=new Set(), cats=[], miss=[]; let view=null;   // view null = gộp mọi mục, còn lại = một phần tử của cats
+  const full=id=>'https://lh3.googleusercontent.com/'+id+'=s0', list=()=>view ? view[1] : [...ids];
+  const thumb=id=>{
+    const a=el('a','display:block;aspect-ratio:1;background:#eee center/cover;border-radius:4px');
+    a.href=full(id); a.target='_blank'; a.rel='noreferrer'; a.title='Mở ảnh gốc';
+    a.style.backgroundImage='url("https://lh3.googleusercontent.com/'+id+'=w240-h240-k-no")';
+    return a;
+  };
+  const drawChips=()=>chips.replaceChildren(...[[null,'Gộp mọi mục',ids.size],...cats.map(c=>[c,c[0],c[1].length])].map(([c,n,k])=>{
+    const b=el('button',BTN+(c===view?ON:''),n+' ('+k+')');
+    b.onclick=()=>{ view=c; drawChips(); thumbs.replaceChildren(...list().map(thumb)); };
+    return b;
+  }));
+  cp.onclick=()=>{
+    const l=list(), t=l.map(full).join('\n'), done=ok=>{ cp.textContent=ok ? 'Đã copy '+l.length+' link' : 'Copy không được'; setTimeout(()=>cp.textContent='Copy link đang xem',1200); };
+    navigator.clipboard.writeText(t).then(()=>done(true),()=>{ const ta=el('textarea'); ta.value=t; box.append(ta); ta.select(); done(document.execCommand('copy')); ta.remove(); });
+  };
+  // Chờ theo điều kiện thay vì chờ cứng: Maps nạp thêm 20 ảnh sau ~300ms, chờ cứng 700ms mỗi lượt là phí.
+  const until=async(f,ms)=>{ for(const t=Date.now();Date.now()-t<ms;await wait(80)) if(f()) return true; return !!f(); };
+  const idOf=e=>e && (e.innerHTML.match(/https:\/\/lh\d\.googleusercontent\.com\/([^=&"\\)]+)/)||[])[1];
+  const end=()=>{ const a=$$(GRID); return a.length ? a[a.length-1].dataset.photoIndex+'/'+a.length : ''; };
   try{
     msg.textContent='Đang mở thư viện ảnh… Giữ tab này ở phía trước.';
     if(!$$(GRID).length){
       const hero=document.querySelector('button[jsaction*="heroHeaderImage"]');
       if(!hero) throw new Error('Hãy mở trang của MỘT địa điểm (có ảnh bìa) rồi bấm lại.');
       hero.click();
-      if(!await until(()=>$$(GRID).length)) throw new Error('Không thấy lưới ảnh.');
+      if(!await until(()=>$$(GRID).length,15000)) throw new Error('Không thấy lưới ảnh.');
     }
-    await wait(1500);
     const tabs=$$('button[role=tab][data-carousel-index]');
     const names=tabs.length ? tabs.map(t=>t.getAttribute('aria-label')) : ['Tất cả'];
-    const ids=new Map(), cats=[], miss=[];
     for(let i=0;i<names.length && !halt;i++){
       if(/^videos?$/i.test(names[i])) continue;
-      const tab=tabs[i], on=()=>!tab || tab.getAttribute('aria-selected')==='true';
+      const tab=tabs[i], on=()=>!tab || tab.getAttribute('aria-selected')==='true', first=idOf($$(GRID)[0]), was=on();
       // Google thỉnh thoảng lờ cú bấm -> chỉ đọc khi mục đã thật sự được chọn, không thì gắn nhầm tên.
-      for(let k=0;k<5 && !on();k++){ tab.click(); await wait(2500); }
+      for(let k=0;k<5 && !on();k++){ tab.click(); await until(on,2500); }
       if(!on()){ miss.push(names[i]); continue; }
-      const seen=new Set(); let stale=0, last=-1;
-      while(!halt && seen.size<max && stale<6){
+      // lưới của mục cũ còn nán lại một nhịp, rồi trống một nhịp -> chờ có ảnh đầu MỚI
+      if(!was) await until(()=>{ const f=idOf($$(GRID)[0]); return f && f!==first; },4000);
+      const cat=[names[i],[]], seen=new Set(); cats.push(cat);
+      let stale=0;
+      while(!halt && seen.size<max && stale<2){
         const a=$$(GRID), before=seen.size;
         for(const e of a){
+          if(seen.size>=max) break;
           if(/\d:\d\d/.test(e.textContent)) continue;   // ô video có nhãn thời lượng
-          const m=e.innerHTML.match(/https:\/\/lh\d\.googleusercontent\.com\/([^=&"\\)]+)/);
-          if(m && seen.size<max) seen.add(m[1]);
+          const id=idOf(e);
+          if(!id || seen.has(id)) continue;
+          seen.add(id); cat[1].push(id);
+          const fresh=!ids.has(id); ids.add(id);
+          if(view===cat || (!view && fresh)) thumbs.append(thumb(id));
         }
-        const end=a.length ? +a[a.length-1].dataset.photoIndex : -1;
-        stale = seen.size===before && end===last ? stale+1 : 0; last=end;
-        if(a.length) a[a.length-1].scrollIntoView();
+        drawChips();
         msg.textContent='Mục '+names[i]+' ('+(i+1)+'/'+names.length+'): '+seen.size+' ảnh';
-        await wait(700);
+        if(!a.length) break;
+        const e0=end(); a[a.length-1].scrollIntoView();
+        // ô mới thêm chưa có link ngay -> chỉ coi là hết khi lưới không lớn thêm VÀ không đọc thêm được ảnh nào
+        stale = await until(()=>end()!==e0,2000) || seen.size>before ? 0 : stale+1;
       }
-      if(!on()){ miss.push(names[i]); continue; }
-      cats.push([names[i], [...seen].map(id=>{ if(!ids.has(id)) ids.set(id,ids.size); return ids.get(id); })]);
+      if(!on()){ miss.push(names[i]); cats.splice(cats.indexOf(cat),1); drawChips(); }
     }
     if(!ids.size) throw new Error('Không lấy được ảnh nào.');
-    const a=document.createElement('a');
-    a.href=site+'#anh='+encodeURIComponent(JSON.stringify({ids:[...ids.keys()],cats}));
-    a.textContent='Mở trang xem ảnh';
-    a.style.cssText='display:block;margin:8px 0;font-weight:700;color:#0f6e72';
-    msg.textContent='Xong: '+ids.size+' ảnh.'
+    const ix=new Map([...ids].map((id,k)=>[id,k]));
+    viewer.href=site+'#anh='+encodeURIComponent(JSON.stringify({ids:[...ids],cats:cats.map(([n,l])=>[n,l.map(id=>ix.get(id))])}));
+    viewer.hidden=false;
+    msg.textContent=(halt ? 'Đã dừng: ' : 'Xong: ')+ids.size+' ảnh. Bấm một mục để xem riêng.'
       +(miss.length ? ' Không mở được mục: '+miss.join(', ')+'.' : '')
       +(!tabs.length ? ' Không thấy các mục — đăng nhập Google rồi thử lại để lấy đủ.' : '');
-    box.insertBefore(a,stop);
   }catch(e){ msg.textContent='Lỗi: '+e.message; }
   finish();
 }
@@ -1203,927 +1054,6 @@ vf.onchange=()=>{ addVideos(vf.files); vf.value=''; };
 vid.addEventListener('dragover',e=>{ e.preventDefault(); vid.classList.add('drag'); });
 vid.addEventListener('dragleave',e=>{ if(!vid.contains(e.relatedTarget)) vid.classList.remove('drag'); });
 vid.addEventListener('drop',e=>{ e.preventDefault(); vid.classList.remove('drag'); addVideos(e.dataTransfer.files); });
-
-/* ---------- menu PDF: tách ảnh món, gán tên món ---------- */
-/*menu-core*/
-// Khung NHÌN THẤY của từng ảnh trên trang (điểm PDF, gốc trên-trái). Ảnh trong menu thường to hơn khung
-// và bị cắt bằng clip, nên phải theo cả ma trận lẫn vùng clip qua danh sách lệnh vẽ của pdf.js.
-// texts (tuỳ chọn, chữ của trang): trang không có chữ nào thì giữ cả ảnh phủ kín trang (trang chỉ in một ảnh món);
-// bỏ khung bị chữ phủ dày (tấm nền mờ sau đoạn chữ, không phải ảnh món).
-function menuFrames(ol, vp, OPS, Util, texts){
-  const box=(m,a,b,c,d)=>{ const p=[[a,b],[c,b],[a,d],[c,d]].map(q=>Util.applyTransform(q,m)),
-    xs=p.map(q=>q[0]), ys=p.map(q=>q[1]); return [Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]; };
-  const cut=(a,b)=>[Math.max(a[0],b[0]),Math.max(a[1],b[1]),Math.min(a[2],b[2]),Math.min(a[3],b[3])];
-  let ctm=vp.transform, clip=[0,0,vp.width,vp.height], path=null; const st=[], out=[];
-  ol.fnArray.forEach((fn,i)=>{ const a=ol.argsArray[i];
-    if(fn===OPS.save) st.push([ctm,clip]);
-    else if(fn===OPS.restore||fn===OPS.paintFormXObjectEnd){ if(st.length) [ctm,clip]=st.pop(); }
-    else if(fn===OPS.transform) ctm=Util.transform(ctm,a);
-    else if(fn===OPS.constructPath) path=a[2]&&box(ctm,...a[2]);
-    else if(fn===OPS.clip||fn===OPS.eoClip){ if(path) clip=cut(clip,path); }
-    else if(fn===OPS.paintFormXObjectBegin){ st.push([ctm,clip]);
-      if(a[0]) ctm=Util.transform(ctm,a[0]); if(a[1]) clip=cut(clip,box(ctm,...a[1])); }
-    else if(fn===OPS.paintImageXObject){
-      const b=cut(box(ctm,0,0,1,1),clip), w=b[2]-b[0], h=b[3]-b[1];
-      // bỏ icon, ảnh bị che hết (w,h âm), và ảnh nền phủ gần kín trang
-      if(w>=60 && h>=60 && (w*h<.6*vp.width*vp.height || texts && !texts.length)) out.push(b);
-      // b.d: số điểm ảnh gốc trên 1pt (a = [id, rộng px, cao px]) để lúc cắt vẽ đúng độ nét của ảnh
-      const u=box(ctm,0,0,1,1); b.d=a&&a[1] ? Math.sqrt(a[1]*a[2]/((u[2]-u[0])*(u[3]-u[1]))) : 0;
-    }
-  });
-  // Vẽ trùng một chỗ (IoU > 0.9) thì giữ một. Từ 4 mảnh trở lên nối nhau bằng mép (khít hoặc chờm < 5%) là một hình
-  // bị cắt thành lưới ô (hình nền xuất từ Illustrator) -> một khung bao. 2-3 ảnh khít nhau vẫn để riêng (ảnh món xếp
-  // sát); ảnh chồng hẳn lên tấm nền thì không tính là nối, để tấm nền bị lọc riêng ở dưới.
-  const area=a=>Math.max(0,a[2]-a[0])*Math.max(0,a[3]-a[1]), iou=(a,c)=>{ const i=area(cut(a,c)); return i/(area(a)+area(c)-i); },
-        U=out.filter((a,i)=>!out.slice(0,i).some(c=>iou(a,c)>.9)),
-        edge=(a,c)=>a[0]<=c[2]+1 && c[0]<=a[2]+1 && a[1]<=c[3]+1 && c[1]<=a[3]+1 && area(cut(a,c))<.05*Math.min(area(a),area(c)),
-        seen=new Set(), res=[];
-  U.forEach((a,i)=>{ if(seen.has(i)) return;
-    const g=[i]; seen.add(i);
-    for(let k=0;k<g.length;k++) U.forEach((c,j)=>{ if(!seen.has(j) && edge(U[g[k]],c)){ seen.add(j); g.push(j); } });
-    const bs=g.sort((p,q)=>p-q).map(j=>U[j]);
-    if(bs.length>=4){ const m=[0,1,2,3].map(k=>(k<2?Math.min:Math.max)(...bs.map(c=>c[k]))); m.d=Math.max(...bs.map(c=>c.d)); res.push(m); }
-    else res.push(...bs);
-  });
-  // chữ phủ > 8% diện tích khung là tấm nền sau đoạn văn (đo: tấm nền 9-24%, ảnh món có chữ in đè <= 5%)
-  const inb=(b,t)=>{ const x=t.x+(t.w??.55*t.h*t.s.length)/2, y=t.y-t.h/2; return x>b[0]+2 && x<b[2]-2 && y>b[1]+2 && y<b[3]-2; },
-        R=texts ? res.filter(b=>texts.filter(t=>inb(b,t)).reduce((n,t)=>n+(t.w??.55*t.h*t.s.length)*t.h,0)<.08*area(b)) : res;
-  // khung chứa trọn một khung khác chiếm >= 30% nó: giữ khung trong (ảnh món cắt nền chồng lên nhau, ảnh món trên
-  // tấm nền nửa trang); khung trong nhỏ hơn thế là logo/huy hiệu in đè ảnh thì giữ ảnh ngoài
-  return R.filter(a=>!R.some(c=>c!==a && area(c)>=.3*area(a) && area(c)<area(a) && area(cut(a,c))>=.9*area(c)));
-}
-// Tiêu đề trang (= mục của menu): các dòng cỡ chữ lớn nhất, với điều kiện to hẳn (>=18pt) và chỉ 1-2 dòng.
-// Trang mà mọi chữ cùng cỡ (menu chỉ có tên món) thì không có tiêu đề.
-function menuHead(texts){
-  const T=texts.filter(t=>/\p{L}{2}/u.test(t.s)), big=Math.max(0,...T.map(t=>t.h)),   // giá tiền in to không phải tiêu đề
-        // PDF hay còn sót tiêu đề cũ bị che, nằm đè đúng chỗ tiêu đề thật: giữ dòng vẽ sau
-        top=T.filter((t,i)=>t.h>big-1 && !T.slice(i+1).some(u=>u.h>big-1 && Math.abs(u.y-t.y)<2 && Math.abs(u.x-t.x)<t.h));
-  return big>=18 && top.length<=2 ? top : [];
-}
-// Nối các mảnh chữ (đã xếp theo dòng) thành chuỗi. pdf.js hay cắt chữ Việt thành mảnh sát nhau ("B","ò"):
-// mảnh bắt đầu ngay mép phải mảnh trước cùng dòng thì dính liền, còn lại cách một dấu cách.
-const cat=a=>a.reduce((s,t,i)=>{ const p=a[i-1];
-  return s+(p && !(Math.abs(p.y-t.y)<1 && p.w!=null && t.x-p.x-p.w<.2*t.h) ? ' ' : '')+t.s; },'').replace(/\s+/g,' ').trim();
-// Tên món của một khung ảnh, thử lần lượt: dòng chữ to nhất ngay dưới khung; nhãn nhỏ sát khung ở phía nào cũng
-// được (trên, trái, đè lên ảnh) trừ dòng thuộc danh sách món có giá (`used`, do menuJson đánh dấu); dòng bên phải.
-// Bỏ giá tiền và tiêu đề trang. Không chắc thì trả '' để người dùng tự điền.
-// shortcut: ảnh ghép nhiều món hay nhãn cách ảnh quá 40pt thì sửa tay trong ô tên.
-function menuName(b, texts, used=new Set()){
-  const head=menuHead(texts),   // giá: "185.000++", "— 380", "VND 220", "$90", "VND 500/100gr"
-        PRICE=/^[\s—–~$€£¥-]*(VNĐ|VND|USD)?\s*\d[\d.,\s+]*(k|đ|₫|VNĐ|VND|USD)?(\s*\/\s*\d*\s*\p{L}{0,3})?\s*$/iu,
-        // tên mục song ngữ in hoa "MEAT - CÁC MÓN THỊT" (cỡ chữ nhỏ hơn tiêu đề trang nên menuHead không bắt)
-        SEC=/^[\p{Lu}\s&,]+ [-–—] [\p{Lu}\s&,]+$/u,
-        T=texts.filter(t=>!head.includes(t) && /\p{L}/u.test(t.s) && !PRICE.test(t.s) && !SEC.test(t.s.trim())
-          // cùng chữ in lại đúng dòng đó ở nửa trang kia (trang đôi): chân trang/chú giải ký hiệu, không phải tên món
-          && !texts.some(u=>u!==t && u.s===t.s && Math.abs(u.y-t.y)<1 && Math.abs(u.x-t.x)>250));
-  const up=s=>/\p{Lu}/u.test(s) && s===s.toUpperCase();
-  const pick=c=>{ if(!c.length) return '';
-    const h=Math.max(...c.map(t=>t.h)), top=Math.min(...c.filter(t=>t.h>h-1).map(t=>t.y));
-    let a=c.filter((t,i)=>t.h>h-1 && t.y-top<3.2*h   // PDF hay in trùng một chữ chồng đúng chỗ: giữ một
-      && !c.slice(i+1).some(u=>u.s===t.s && Math.abs(u.x-t.x)<2 && Math.abs(u.y-t.y)<2)).sort((p,q)=>p.y-q.y||p.x-q.x);
-    // tên in hoa thì dừng ở dòng mô tả cùng cỡ chữ (không in hoa, >= 2 từ viết thường: "27. BÁNH MÌ" / "Vietnamese
-    // baguette with…"); dòng tên tiếng Anh viết hoa đầu từ ("COM TAM" / "Broken Rice Platter") vẫn giữ
-    const line=t=>a.filter(u=>Math.abs(u.y-t.y)<1).map(u=>u.s).join(' '),
-          desc=l=>!up(l) && (l.match(/(^|\s)\p{Ll}/gu)||[]).length>=2;
-    if(up(line(a[0]))){ const k=a.findIndex(t=>desc(line(t))); if(k>0) a=a.slice(0,k); }
-    // mảnh cùng dòng cách nhau > 5 cỡ chữ là các cột khác nhau (hàng tiêu đề bảng), không phải một tên
-    if(a.some(t=>{ const n=a.filter(u=>Math.abs(u.y-t.y)<1 && u.x>t.x).sort((p,q)=>p.x-q.x)[0]; return n && n.x-t.x-W(t)>5*t.h; })) return '';
-    // tên chỉ có chữ Hán/Hàn ("涼拌青瓜海蜇" / "Aromatic Sesame Jelly Fish Salad" / "(SE,SF,S,G)"): nối các dòng
-    // tên Latin cỡ nhỏ hơn ngay dưới, dừng ở dòng không mở đầu bằng chữ Latin hoặc cách quá xa
-    if(!/\p{Script=Latin}/u.test(cat(a))){ let y=Math.max(...a.map(t=>t.y));
-      for(const t of c.filter(t=>t.y>y+.5).sort((p,q)=>p.y-q.y||p.x-q.x)){
-        if(t.y-t.h-y>1.2*t.h || !/^\p{Script=Latin}/u.test(t.s.trim()) || cat([...a,t]).length>60) break; a.push(t); y=t.y; } }
-    const s=cat(a).replace(/^\d{1,3}[.)]\s+/,'').replace(/\s*[—–-]+\s*\d[\d.,]*\s*$/,''), w=s.split(' ');
-    // dài quá 60 ký tự là đoạn mô tả/quảng cáo; quá nửa là chữ cái lẻ ("T U HT") là chữ chạy theo đường cong bị vỡ
-    // câu kết thúc bằng dấu chấm (>= 4 từ) là dòng mô tả
-    return s.length>60 || !/\p{L}{2}/u.test(s) || w.length>=3 && 2*w.filter(x=>x.length===1).length>w.length
-      || w.length>=4 && /\.\s*$/.test(s) ? '' : s; };
-  const W=t=>t.w??.55*t.h*t.s.length,   // bề ngang mảnh chữ; thiếu thì ước theo số ký tự
-        inb=t=>{ const x=t.x+W(t)/2, y=t.y-t.h/2; return x>b[0]+2 && x<b[2]-2 && y>b[1]+2 && y<b[3]-2; },
-        // khoảng cách từ ô chữ (x..x+w, y-h..y) tới khung; 0 = chạm hoặc đè lên ảnh
-        gap=t=>Math.max(0,b[0]-t.x-W(t),t.x-b[2])+Math.max(0,b[1]-t.y,t.y-t.h-b[3]),
-        // lan từ các mảnh hạt giống sang mảnh kề: liền nhau cùng dòng, hoặc dòng sát trên/dưới thoả `col`
-        grow=(seed,pool,col)=>{ const s=new Set(seed);
-          for(const a of s) for(const t of pool) if(!s.has(t) && (Math.abs(t.y-a.y)<1 && (t.x>a.x ? t.x-a.x-W(a) : a.x-t.x-W(t))<2*t.h
-            || Math.abs(t.y-a.y)<1.6*Math.max(a.h,t.h) && col(a,t))) s.add(t);
-          return s; };
-  // dòng của món có giá kèm dòng sát trên/dưới cùng lề (menuJson có khi sót dòng tên tiếng thứ hai)
-  const own=grow(texts.filter(t=>used.has(t)),texts,(a,t)=>Math.abs(t.x-a.x)<3),
-        C=T.filter(t=>gap(t)<40 && !own.has(t)), mid=[(b[0]+b[2])/2,(b[1]+b[3])/2],
-        // gần khung nhất; đè lên ảnh (cùng = 0) thì gần tâm ảnh hơn. Tên món mở đầu bằng chữ hoa (hoặc chữ
-        // Hán/Nhật); chữ thường, số, ký hiệu đầu dòng là câu văn, ghi chú hay mảnh chữ.
-        t0=C.filter(t=>/^[\p{Lu}\p{Lt}\p{Lo}]/u.test(t.s.trim()))
-            .sort((p,q)=>gap(p)+.1*Math.hypot(p.x-mid[0],p.y-mid[1])-gap(q)-.1*Math.hypot(q.x-mid[0],q.y-mid[1]))[0];
-  // ảnh có số in đè (huy hiệu "23") trỏ về món đánh số "23. TÊN MÓN" trên trang
-  const no=texts.filter(t=>/^\d{1,3}$/.test(t.s.trim()) && inb(t)),
-        it=no.length===1 && texts.find(t=>new RegExp('^'+no[0].s.trim()+'[.)]\\s*\\p{L}','u').test(t.s.trim())),
-        // dưới ảnh: chỉ khối chữ sát ảnh nhất, dừng ở khoảng trống dọc > 1.2 dòng (bên dưới nữa là tiêu đề mục kế tiếp)
-        B0=T.filter(t=>t.y>b[3]-2 && t.y<b[3]+60 && t.x>b[0]-60 && t.x<b[2]-20).sort((p,q)=>p.y-q.y),
-        k=B0.findIndex((t,i)=>i>0 && t.y-t.h-B0[i-1].y>1.2*B0[i-1].h), below=k<0 ? B0 : B0.slice(0,k),
-        ins=T.filter(inb), hm=a=>Math.max(0,...a.map(t=>t.h));
-  return (it ? pick([...grow([it],T.filter(t=>t.y>it.y-1 && t.y<it.y+3.2*it.h && t.x>it.x-5),(a,t)=>t.x<it.x+W(it)+20)]) : '')
-      // tên in đè trong ảnh, chữ to hơn dòng dưới ảnh (dưới thường là mô tả); quá 4 dòng là bảng giá in đè, không phải tên
-      || (hm(ins)>hm(below)+.5 && new Set(ins.map(t=>Math.round(t.y))).size<=4 ? pick(ins) : '')
-      || pick(below)
-      // cả khối nhãn chứa t0 (nhãn hay 2 tầng: tên to + tên dịch nhỏ hơn); pick lấy tầng chữ to nhất.
-      // Khối dài quá (đoạn văn giới thiệu) thì pick trả ''.
-      || (t0 ? pick([...grow([t0],C,(a,t)=>t.x<a.x+W(a)+2*a.h && t.x+W(t)>a.x-2*a.h)]) : '')
-      || pick(T.filter(t=>t.y>b[1] && t.y<b[3] && t.x>=b[2]-2 && t.x<b[2]+260));
-}
-// JSON menu (khuôn schema_version 1: menus[].content.sections[].items[]) dựng thuần bằng vị trí chữ, không dùng AI.
-// Mỗi GIÁ là một cái neo: tên món là chữ cùng dòng bên trái giá (menu kiểu "TÊN ....... 290"), hoặc khối chữ ngay
-// phía trên giá trong cùng cột (menu xếp dọc). Dòng cỡ chữ nhỏ hơn ngay dưới tên là mô tả; tiêu đề to gần nhất
-// phía trên là tên mục. pages: [{texts:[{s,x,y,h}]}] theo thứ tự trang.
-// shortcut: món không ghi giá (set menu, danh sách đồ uống kèm) bị bỏ qua và mọi thứ gộp vào một menu a_la_carte;
-// set_menu / choose / terms / glass-bottle phải bổ sung tay hoặc bằng AI.
-// used (tuỳ chọn): Set nhận các mảnh chữ đã thành tên/mô tả món, để menuName không lấy nhầm làm nhãn ảnh.
-function menuJson(pages, name, used){
-  const PRICE=/^(\d{1,3}(?:[.,]\d{3})+|\d{2,4})\s*(\+\+?|đ|₫|k|vnd|vnđ)?\.?$/i, isP=t=>PRICE.test(t.s.trim());
-  const join=a=>cat(a).replace(/[.…]{3,}/g,' ').replace(/\s+/g,' ').replace(/^[|\s]+|[|\s]+$/g,'');
-  const upper=t=>t.s===t.s.toUpperCase();
-  const tight=s=>/^(\S )+\S$/.test(s) ? s.replace(/ /g,'') : s;   // "m a i n" -> "main"
-  const secs=new Map(); let priceNote='', last=name;
-  for(const {texts} of pages){
-    const T=texts.filter(t=>!/^[\s.…·_|–—-]+$/.test(t.s)), P=T.filter(isP), L=T.filter(t=>!isP(t) && /\p{L}/u.test(t.s));
-    if(!priceNote) priceNote=(T.find(t=>/\bVAT\b|phí phục vụ|service charge/i.test(t.s) && t.s.length<160)||{s:''}).s.trim();
-    const priced=t=>P.some(p=>Math.abs(p.y-t.y)<3 && p.x>t.x);
-    // dòng kế tiếp trong cùng cột, đi lên (d=-1) hay xuống (d=1), cách không quá `gap`, thoả điều kiện `ok`
-    const next=(a,y,d,gap,ok)=>L.filter(t=>Math.abs(t.x-a.x)<3 && (t.y-y)*d>1 && (t.y-y)*d<gap && ok(t)).sort((p,q)=>(p.y-q.y)*d)[0];
-    const head=menuHead(texts), pageSec=tight(join(head));
-    for(const p of P){
-      const prev=Math.max(-1,...P.filter(q=>q!==p && Math.abs(q.y-p.y)<3 && q.x<p.x).map(q=>q.x));
-      let nm=L.filter(t=>Math.abs(t.y-p.y)<3 && t.x<p.x && t.x>prev && !head.includes(t)).sort((a,b)=>a.x-b.x), note=[];
-      const a=nm[0]||p, same=t=>Math.abs(t.h-a.h)<.6 && !priced(t) && !head.includes(t);
-      if(nm.length){
-        for(let y=a.y,u; u=next(a,y,-1,1.35*a.h,same); y=u.y) nm.unshift(u);
-        let y=a.y; for(let u; u=next(a,y,1,1.35*a.h,same); y=u.y) nm.push(u);
-        for(let u; u=next(a,y,1,2*a.h,t=>t.h<a.h-.6); y=u.y) note.push(u);
-        // tên IN HOA mà các dòng cùng cỡ bên dưới viết thường: đó là mô tả, không phải phần tên
-        if(upper(nm[0])){ const k=nm.findIndex(t=>!upper(t)); if(k>0) note=[...nm.splice(k),...note]; }
-      }else{
-        let u=next(p,p.y,-1,3.5*p.h,t=>!head.includes(t));
-        for(; u; u=next(p,u.y,-1,1.6*p.h,t=>!priced(t) && !head.includes(t))) nm.unshift(u);
-        note=L.filter(t=>Math.abs(t.y-p.y)<4 && t.x>p.x && t.x<p.x+150 && t.h<p.h-.6);   // "(~100g)" in cạnh giá
-      }
-      if(!nm.length) continue;
-      if(used) [...nm,...note].forEach(t=>used.add(t));
-      // mục: tiêu đề (chữ to hơn tên món >= 25%) gần nhất phía trên; không có thì tiêu đề trang, rồi mục trước đó
-      // (chữ cỡ lưng chừng, nhỏ hơn hẳn tiêu đề trang, thường là nhãn trang trí nên không tính)
-      const hmin=Math.max(1.25*a.h, head.length ? .8*head[0].h : 0),
-            h=L.filter(t=>t.h>=hmin && t.y<nm[0].y).sort((p,q)=>q.y-p.y)[0];
-      last=(h && tight(join(L.filter(t=>Math.abs(t.h-h.h)<.6 && t.y<h.y+3 && h.y-t.y<1.6*h.h).sort((p,q)=>p.y-q.y||p.x-q.x)
-        .map(t=>({s:tight(t.s.trim())})))))
-        || pageSec || last;
-      const raw=p.s.trim(), v=+raw.replace(/\D/g,''), it={name:join(nm)};
-      if(note.length) it.note=join(note);
-      it.price = v<10000 ? v*1000 : v;   // menu cao cấp hay ghi giá theo nghìn đồng: "290" = 290.000
-      if(/\D/.test(raw.replace(/[.,]/g,'')) || v<10000) it.price_text=raw;
-      if(!secs.has(last)) secs.set(last,[]);
-      secs.get(last).push(it);
-    }
-  }
-  const content={sections:[...secs].map(([name,items])=>({name,items}))};
-  if(priceNote) content.price_note=priceNote;
-  return {schema_version:1, menus:[{name, type:'a_la_carte', source_url:null, content}]};
-}
-// Gói file thành zip không nén (JPEG nén sẵn rồi) để khỏi cần thư viện.
-// shortcut: không hỗ trợ ZIP64, tổng dưới 4 GB và dưới 65535 file; vượt thì đổi sang thư viện zip.
-const crcT=Array.from({length:256},(_,n)=>{ for(let k=0;k<8;k++) n=n&1?0xEDB88320^(n>>>1):n>>>1; return n>>>0; });
-const crc32=u=>{ let c=-1; for(let i=0;i<u.length;i++) c=crcT[(c^u[i])&255]^(c>>>8); return (c^-1)>>>0; };
-function zipStore(files){   // [{name, data:Uint8Array}]
-  const enc=new TextEncoder(), parts=[], cen=[]; let off=0;
-  for(const f of files){
-    const n=enc.encode(f.name), crc=crc32(f.data), len=f.data.length,
-          h=new DataView(new ArrayBuffer(30)), c=new DataView(new ArrayBuffer(46));
-    h.setUint32(0,0x04034b50,true); h.setUint16(4,20,true); h.setUint16(6,0x800,true); h.setUint16(12,0x21,true);
-    h.setUint32(14,crc,true); h.setUint32(18,len,true); h.setUint32(22,len,true); h.setUint16(26,n.length,true);
-    c.setUint32(0,0x02014b50,true); c.setUint16(4,20,true); c.setUint16(6,20,true); c.setUint16(8,0x800,true);
-    c.setUint16(14,0x21,true); c.setUint32(16,crc,true); c.setUint32(20,len,true); c.setUint32(24,len,true);
-    c.setUint16(28,n.length,true); c.setUint32(42,off,true);
-    parts.push(h,n,f.data); cen.push(c,n); off+=30+n.length+len;
-  }
-  const e=new DataView(new ArrayBuffer(22));
-  e.setUint32(0,0x06054b50,true); e.setUint16(8,files.length,true); e.setUint16(10,files.length,true);
-  e.setUint32(12,cen.reduce((s,x)=>s+x.byteLength,0),true); e.setUint32(16,off,true);
-  return new Blob([...parts,...cen,e],{type:'application/zip'});
-}
-/*/menu-core*/
-// pdf.js chỉ nạp khi dùng tab này (thư viện ngoài duy nhất của trang); đổi bản thì chạy lại check-menu.mjs.
-const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/', MZ=3;   // MZ: độ phóng khi vẽ trang để cắt
-const mgrid=document.getElementById('mgrid'), mhint=document.getElementById('mhint'), mf=document.getElementById('mf'),
-      mall=document.getElementById('mall'), mdrop0=document.getElementById('mdrop0'), mdrop=document.getElementById('mdrop'),
-      msel=document.getElementById('msel'), mjson=document.getElementById('mjson'),
-      mup=document.getElementById('mup'), mkey=document.getElementById('mkey'), mkeyd=document.getElementById('mkeyd'), mempty=document.getElementById('mempty'),
-      mai=document.getElementById('mai');
-// Máy chủ ảnh tạm = fbrelay.py trên máy nhà (POST /up, ảnh sống 7 ngày); khoá không nhúng vào trang vì trang công khai.
-const IMGUP='https://fbx.120203.xyz';
-try{ mkey.value=localStorage.getItem('gpv-imgkey')||''; }catch(e){}
-mkey.onchange=()=>{ try{ localStorage.setItem('gpv-imgkey',mkey.value.trim()); }catch(e){} };
-const slug=s=>s.replace(/đ/gi,'d').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase()
-  .replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-// Tên file (chưa có đuôi): p<trang>_<mục>_<tên món>, không dấu. Mục = tiêu đề to nhất của trang.
-// Ảnh chưa có tên thì dùng số thứ tự trong lưới.
-const mname=c=>c.querySelector('input[type=text]').value.trim();
-const mbase=c=>[mmulti&&c.pdf, 'p'+String(c.pn).padStart(2,'0'), slug(c.sec), slug(mname(c))||'anh-'+([...mgrid.children].indexOf(c)+1)]
-  .filter(Boolean).join('_');
-const mpicked=()=>[...mgrid.children].filter(c=>c.querySelector('.mck').checked);
-// Khung hướng dẫn chỉ hiện khi trang trống: ô link chưa có chữ và chưa có ảnh nào
-const mguide=()=>{ mempty.hidden=!!murl.value.trim() || mgrid.children.length>0; };
-function mcount(){ mguide();
-  const n=mpicked().length, all=mgrid.children.length;
-  mall.textContent='Tải '+n+' ảnh đã chọn'+(n>5?' (zip)':''); mall.disabled=!n;
-  mup.textContent='Tạo link 7 ngày ('+n+')'; mup.disabled=!n;
-  msel.textContent = n===all ? 'Bỏ chọn tất cả' : 'Chọn tất cả';
-  mall.hidden=msel.hidden=mup.hidden=!all;
-}
-function menuCard(blob,pn,sec,name,w,h){
-  const c=document.createElement('div'); c.className='card'; c.pn=pn; c.sec=sec; c.blob=blob; c.size=w+'x'+h;
-  const ck=document.createElement('input'); ck.type='checkbox'; ck.className='mck'; ck.checked=true;
-  ck.title='Chọn ảnh này để tải'; ck.setAttribute('aria-label','Chọn ảnh, trang '+pn);
-  const box=document.createElement('div'); box.className='box';
-  const img=new Image(); img.alt=name; img.src=URL.createObjectURL(blob);
-  const st=document.createElement('div'); st.className='st dim'; st.textContent=w+'×'+h;
-  const no=document.createElement('div'); no.className='no'; no.textContent=pn; no.title='Trang '+pn;
-  box.append(img,st,no,ck);
-  const foot=document.createElement('div'); foot.className='foot';
-  const inp=document.createElement('input'); inp.type='text'; inp.value=name; inp.placeholder='Chưa rõ tên món…';
-  inp.setAttribute('aria-label','Tên món, trang '+pn);
-  const d=document.createElement('button'); d.className='x dl'; d.textContent='↓'; d.title='Tải ảnh này';
-  d.onclick=()=>saveBlob(c.blob,mbase(c)+'.jpg');
-  const x=document.createElement('button'); x.className='x'; x.textContent='×'; x.title='Bỏ ảnh này';
-  x.onclick=()=>{ URL.revokeObjectURL(img.src); c.remove(); mcount(); maiCount(); };
-  foot.append(inp,d,x);
-  const l=c.lnk=document.createElement('div'); l.className='u'; l.hidden=true; l.title='Click để copy link';
-  l.onclick=()=>copy(c.link).then(ok=>{ l.classList.toggle('ok',ok); l.textContent=ok?'đã copy link':'copy không được';
-    setTimeout(()=>{ l.classList.remove('ok'); l.textContent=c.link; },900); });
-  c.append(box,foot,l); return c;
-}
-let mrun=0, mpdf='menu', mjs=null, mmulti=false;   // mrun: chọn file mới giữa chừng thì lượt cũ tự dừng; mpdf: tên zip/JSON
-let mdocs=[];   // PDF đang mở (pdf.js), giữ lại để nút Gemini vẽ lại từng trang
-// Nhận một hay nhiều PDF: đọc lần lượt, ảnh mọi file nối vào cùng một lưới; file lỗi thì báo rồi đọc tiếp file sau.
-// Ảnh chụp menu bọc thành "tài liệu" có đúng mấy hàm pdf.js mà nút Gemini dùng (numPages, getPage, getViewport, render).
-// Giữ File, mỗi lần vẽ mới giải mã: 10 ảnh 12MP giữ sẵn bitmap tốn ~500MB.
-const MIMG=/\.(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i, misImg=f=>/^image\//.test(f.type) || MIMG.test(f.name||'');
-const imgDoc=pages=>({numPages:pages.length, destroy(){}, getPage:async pn=>{ const p=pages[pn-1]; return {
-  getViewport:({scale=1})=>({width:p.w*scale, height:p.h*scale}),
-  render:({canvasContext:g,viewport:v})=>({promise:createImageBitmap(p.f).then(b=>{ g.drawImage(b,0,0,v.width,v.height); b.close(); })}) }; }});
-async function menuPdf(files){
-  files=[].concat(files).filter(Boolean);
-  // nhiều ảnh chọn cùng lúc = một menu nhiều trang, xếp theo tên file (ảnh chụp liên tiếp có số tăng dần)
-  const imgs=files.filter(misImg).sort((a,b)=>(a.name||'').localeCompare(b.name||'',undefined,{numeric:true}));
-  files=files.filter(f=>!misImg(f));
-  if(!files.length && !imgs.length) return;
-  const run=++mrun; mgrid.querySelectorAll('img').forEach(i=>URL.revokeObjectURL(i.src));
-  mgrid.replaceChildren(); mempty.hidden=true; mall.hidden=msel.hidden=mup.hidden=mdrop0.hidden=mjson.hidden=mai.hidden=mgem.hidden=true; mjs=null;
-  mdocs.forEach(d=>d.doc.destroy()); mdocs=[];
-  const pslug=f=>slug((f.name||'').replace(/\.pdf$/i,'').replace(MIMG,''))||'menu';
-  mmulti=files.length+(imgs.length ? 1 : 0)>1; mpdf=mmulti ? 'menu_'+(files.length+imgs.length)+'-file' : files.length ? pslug(files[0]) : imgs.length>1 ? 'menu-anh' : pslug(imgs[0]);
-  let named=0, items=0; const bad=[];
-  let pdfjs;
-  if(files.length) try{
-    mhint.textContent='Đang nạp bộ đọc PDF…';
-    pdfjs=await import(PDFJS+'pdf.min.mjs');
-    pdfjs.GlobalWorkerOptions.workerSrc=PDFJS+'pdf.worker.min.mjs';
-  }catch(e){ if(run===mrun){ mhint.textContent='Không nạp được bộ đọc PDF ('+e.message+').'; mguide(); } return; }
-  for(const [fi,file] of files.entries()){
-    const tag=mmulti ? 'File '+(fi+1)+'/'+files.length+': ' : '';
-    try{
-      const doc=await pdfjs.getDocument({data:await file.arrayBuffer()}).promise;
-      if(run!==mrun){ doc.destroy(); return; }
-      const TX=[];   // chữ từng trang, nút Gemini gửi kèm ảnh
-      mdocs.push({doc, name:file.name||'menu.pdf', slug:pslug(file), tx:TX});
-      // Lượt 1: đọc chữ mọi trang để nhận ra chân trang (hotline, website…) = dòng lặp lại trên quá nửa số trang;
-      // không bỏ thì ảnh nằm sát đáy trang bị gán tên là dòng đó.
-      const seen=new Map();
-      for(let pn=1; pn<=doc.numPages; pn++){
-        const page=await doc.getPage(pn), vp=page.getViewport({scale:1});
-        TX[pn]=(await page.getTextContent()).items.filter(t=>t.str.trim()).map(t=>{
-          const m=pdfjs.Util.transform(vp.transform,t.transform); return {s:t.str,x:m[4],y:m[5],h:Math.hypot(m[2],m[3]),w:t.width}; });
-        new Set(TX[pn].map(t=>t.s.trim())).forEach(s=>seen.set(s,(seen.get(s)||0)+1));
-      }
-      const keep=t=>seen.get(t.s.trim())<=Math.max(2,doc.numPages/2);
-      if(run!==mrun) return;
-      const used=new Set();
-      const js=menuJson(TX.slice(1).map(t=>({texts:t.filter(keep)})), (file.name||'Menu').replace(/\.pdf$/i,''), used);
-      if(mjs) mjs.menus.push(...js.menus); else mjs=js;   // nhiều PDF = nhiều menu trong cùng một JSON
-      items+=js.menus[0].content.sections.reduce((n,x)=>n+x.items.length,0);
-      mjson.textContent='Tải JSON menu ('+items+' món)'; mjson.hidden=!items;
-      for(let pn=1; pn<=doc.numPages; pn++){
-        if(run!==mrun) return;
-        mhint.textContent=tag+'Đang đọc trang '+pn+'/'+doc.numPages+'…';
-        const page=await doc.getPage(pn), vp=page.getViewport({scale:1});
-        const texts=TX[pn].filter(keep), fr=menuFrames(await page.getOperatorList(),vp,pdfjs.OPS,pdfjs.Util,texts);
-        if(!fr.length) continue;
-        const sec=menuHead(texts).map(t=>t.s.trim()).join(' ');
-        for(const b of fr){
-          const c=await menuCrop(page,b), w=c.width, h=c.height;
-          const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.9)), name=menuName(b,texts,used);
-          if(run!==mrun) return;
-          if(name) named++;
-          const card=menuCard(blob,pn,sec,name,w,h); mgrid.append(card); card.b=b;
-          card.pdf=pslug(file); if(mmulti) card.querySelector('.no').title=file.name+', trang '+pn;
-          if(c.low){ card.low=1; card.querySelector('.st').textContent+=' · mờ'; }
-        }
-      }
-    }catch(e){ if(run!==mrun) return; bad.push(file.name+' ('+e.message+')'); }
-  }
-  const pbad=bad.length, pages=[];
-  for(const f of imgs){
-    try{ const b=await createImageBitmap(f); pages.push({f,w:b.width,h:b.height}); b.close(); }
-    catch(e){ bad.push(f.name+' (trình duyệt không đọc được ảnh này)'); }
-  }
-  if(run!==mrun) return;
-  if(pages.length) mdocs.push({doc:imgDoc(pages), name:imgs.length>1 ? 'Menu ảnh' : imgs[0].name.replace(MIMG,''), slug:'anh', tx:[]});
-  const n=mgrid.children.length;
-  mhint.textContent = n ? n+' ảnh'+(mmulti?' từ '+(files.length-pbad)+' file':'')+', '+named+' ảnh tự nhận được tên món. Rà lại tên trước khi tải; ảnh ghép, ảnh trang trí thì bỏ tích.'
-    : pbad===files.length ? '' : 'Không tìm thấy ảnh món nào'+(items ? ' (menu chỉ có chữ).' : '. PDF dạng scan (mỗi trang là một tấm ảnh) thì trang này chưa tách được.');
-  if(items) mhint.textContent+=' JSON menu: '+items+' món có giá, '+mjs.menus.reduce((k,m)=>k+m.content.sections.length,0)+' mục.';
-  if(pages.length) mhint.textContent+=(mhint.textContent ? ' ' : '')+pages.length+' ảnh chụp menu: '+(gkeys().length
-    ? 'bấm nút đọc tên món + viết menu để Gemini / Claude đọc món và giá.'
-    : 'ảnh chụp không tự đọc được, mở mục Gemini / Claude bên dưới, dán key rồi bấm nút đọc menu.');
-  if(bad.length) mhint.textContent+=' Không đọc được: '+bad.join('; ')+'.';
-  mcount(); mdrop0.hidden=n===named; maiCount(); mgemShow();
-}
-// Cắt một khung ảnh món. Vẽ khung ở đúng độ nét ảnh gốc (b.d px/pt, cạnh dài tối đa 2400px): pdf.js phóng ảnh quá
-// ~1.33 lần thì tắt làm mượt, ảnh nhỏ bị vỡ ô vuông. Ảnh gốc thưa hơn MZ thì tự phóng lên MZ bằng nội suy chất lượng
-// cao rồi làm nét nhẹ (unsharp mask). Lùi vào 1pt mỗi cạnh để không dính viền khung / nền trang.
-async function menuCrop(page,b){
-  const L=Math.max(b[2]-b[0],b[3]-b[1]), s0=Math.min(b.d||MZ,2400/L), s=Math.max(MZ,s0), cv=(w,h)=>{
-    const c=document.createElement('canvas'); c.width=Math.max(1,Math.round(w)); c.height=Math.max(1,Math.round(h)); return c; };
-  const r=cv((b[2]-b[0]-2)*s0,(b[3]-b[1]-2)*s0);
-  await page.render({canvasContext:r.getContext('2d'),viewport:page.getViewport({scale:s0,offsetX:-(b[0]+1)*s0,offsetY:-(b[1]+1)*s0})}).promise;
-  if(s<=s0*1.05) return r;
-  const c=cv(r.width*s/s0,r.height*s/s0), x=c.getContext('2d',{willReadFrequently:true}), bl=cv(c.width,c.height), y=bl.getContext('2d');
-  c.low=s>=2*s0;   // phải phóng ≥2 lần: ảnh gốc quá thưa, nhờ AI ngoài làm nét (nút mai)
-  x.imageSmoothingQuality='high'; x.drawImage(r,0,0,c.width,c.height);
-  y.filter='blur(1px)'; y.drawImage(c,0,0);   // trình duyệt không có ctx.filter thì bl = c, làm nét thành không đổi
-  const o=x.getImageData(0,0,c.width,c.height), B=y.getImageData(0,0,c.width,c.height).data, D=o.data;
-  for(let i=0;i<D.length;i++) if((i&3)!==3) D[i]=D[i]+.6*(D[i]-B[i]);   // Uint8ClampedArray tự kẹp 0..255
-  x.putImageData(o,0,0); return c;
-}
-// Ảnh gốc quá thưa điểm ảnh thì làm nét thường không cứu được -> copy câu lệnh để người dùng gửi kèm ảnh cho AI tạo ảnh
-// (Gemini, ChatGPT). Chạy mô hình ngay trong trình duyệt đã thử: GPU yếu mất WebGL context, CPU ~2,5 phút/ảnh.
-const MAI_PROMPT=`Làm nét và tăng độ phân giải các ảnh món ăn đính kèm (ảnh cắt từ menu PDF nên bị mờ, vỡ điểm). Yêu cầu:
-- Giữ nguyên bố cục, góc chụp, màu sắc, món ăn, bát đĩa và phông nền; không thêm, bớt hay đổi món.
-- Chữ, logo in trên ảnh (nếu có) giữ nguyên, không bịa chữ mới.
-- Khử nhiễu và vết nén JPEG, làm rõ chi tiết bề mặt món ăn một cách tự nhiên, không bệt như tranh vẽ.
-- Xuất ảnh cùng tỉ lệ khung, cạnh dài khoảng 2000 px. Gửi nhiều ảnh thì trả từng ảnh riêng, đúng thứ tự.`;
-function maiCount(){ const n=[...mgrid.children].filter(c=>c.low).length; mai.hidden=!n; mai.textContent='Copy prompt làm nét ('+n+' ảnh mờ)'; }
-mai.onclick=()=>copy(MAI_PROMPT).then(ok=>{ mhint.textContent=ok
-  ? 'Đã copy prompt. Tải các ảnh ghi “mờ”, dán prompt kèm ảnh vào Gemini hoặc ChatGPT (Claude không xuất được ảnh).'
-  : 'Copy không được, trình duyệt chặn quyền clipboard.'; });
-// Link PDF: tải thẳng trong trình duyệt. Đa số web chặn trang khác miền đọc file (CORS) -> báo 1 dòng kèm cách làm tay.
-murl.oninput=mguide;
-document.getElementById('murlf').onsubmit=async e=>{
-  e.preventDefault(); const bt=e.target.querySelector('button'), u=murl.value.trim(); let r;
-  if(!/^https?:\/\/\S+$/i.test(u)){ mhint.textContent='Link phải bắt đầu bằng http:// hoặc https://'; murl.focus(); return; }
-  bt.disabled=true; mhint.textContent='Đang tải PDF từ link…';
-  try{ r=await fetch(u,{signal:AbortSignal.timeout(60000)}); }catch(err){}
-  bt.disabled=false;
-  if(!r){ const a=document.createElement('a'); a.href=u; a.target='_blank'; a.rel='noopener noreferrer'; a.textContent='mở link ở tab mới';
-    mhint.replaceChildren('Website này chặn trang khác đọc file. Cách làm: ',a,', tải PDF về máy rồi bấm Chọn file PDF… hoặc kéo thả vào khung này.');
-    return; }
-  if(!r.ok){ mhint.textContent='Link trả lỗi '+r.status+', kiểm lại link.'; return; }
-  let name='menu.pdf'; try{ name=decodeURIComponent(new URL(u).pathname.split('/').pop())||name; }catch(err){}
-  await menuPdf(new File([await r.blob()],name,{type:'application/pdf'}));
-};
-document.getElementById('mpick').onclick=()=>mf.click();
-mf.onchange=()=>{ menuPdf([...mf.files]); mf.value=''; };
-mdrop.addEventListener('dragover',e=>{ e.preventDefault(); mdrop.classList.add('drag'); });
-mdrop.addEventListener('dragleave',e=>{ if(!mdrop.contains(e.relatedTarget)) mdrop.classList.remove('drag'); });
-mdrop.addEventListener('drop',e=>{ e.preventDefault(); mdrop.classList.remove('drag');
-  menuPdf([...e.dataTransfer.files].filter(f=>/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name)||misImg(f))); });
-mjson.onclick=()=>saveBlob(new Blob([JSON.stringify(mjs,null,2)],{type:'application/json'}),mpdf+'_menu.json');
-mgrid.addEventListener('change',e=>{ if(e.target.className==='mck') mcount(); });
-msel.onclick=()=>{ const on=mpicked().length!==mgrid.children.length;
-  mgrid.querySelectorAll('.mck').forEach(k=>k.checked=on); mcount(); };
-mdrop0.onclick=()=>{ [...mgrid.children].forEach(c=>{ if(!mname(c)) c.querySelector('.mck').checked=false; }); mcount(); };
-mall.onclick=async()=>{
-  const cs=mpicked(), seen=new Set();
-  // trùng tên (cùng trang, cùng món) thì thêm -2, -3 để không đè nhau
-  const names=cs.map(c=>{ const b=mbase(c); let n=b, i=2; while(seen.has(n)) n=b+'-'+i++; seen.add(n); return n+'.jpg'; });
-  mall.disabled=true;
-  if(cs.length>5){
-    const q=t=>'"'+t.replace(/"/g,'""')+'"', files=[]; let csv='\ufefffile,muc,mon,trang_pdf,kich_thuoc,link\r\n';
-    for(let i=0;i<cs.length;i++){
-      files.push({name:names[i],data:new Uint8Array(await cs[i].blob.arrayBuffer())});
-      csv+=[names[i],q(cs[i].sec),q(mname(cs[i])),cs[i].pn,cs[i].size,cs[i].link||''].join(',')+'\r\n';
-    }
-    files.push({name:'_danh_sach_anh.csv',data:new TextEncoder().encode(csv)});
-    if(mjs) files.push({name:mpdf+'_menu.json',data:new TextEncoder().encode(JSON.stringify(mjs,null,2))});
-    saveBlob(zipStore(files),mpdf+'_anh-mon.zip');
-  }else for(let i=0;i<cs.length;i++){
-    saveBlob(cs[i].blob,names[i]);
-    await new Promise(r=>setTimeout(r,400));   // tải dồn dập thì trình duyệt bỏ bớt file
-  }
-  mcount();
-};
-// Tải lần lượt từng ảnh đã chọn lên máy chủ ảnh tạm; ảnh đã có link còn hạn thì giữ link cũ.
-mup.onclick=async()=>{
-  const key=mkey.value.trim();
-  if(!key){ mkeyd.open=true; mkey.focus(); mhint.textContent='Dán khoá máy chủ ảnh vào ô bên dưới rồi bấm lại.'; return; }
-  const cs=mpicked(); let err='';
-  mup.disabled=true;
-  for(let i=0;i<cs.length;i++){
-    const c=cs[i];
-    if(c.link && c.exp*1000>Date.now()+3600e3) continue;
-    mhint.textContent='Đang tải ảnh '+(i+1)+'/'+cs.length+' lên…';
-    try{
-      const r=await fetch(IMGUP+'/up?name='+encodeURIComponent(mbase(c)),{method:'POST',body:c.blob,
-        headers:{'X-Key':key,'Content-Type':'image/jpeg'},signal:AbortSignal.timeout(60000)});
-      if(r.status===403){ err='sai khoá'; mkeyd.open=true; break; }
-      if(!r.ok) throw new Error(await r.text()||'HTTP '+r.status);
-      const j=await r.json(); c.link=j.url; c.exp=j.expires; c.lnk.textContent=j.url; c.lnk.hidden=false;
-    }catch(e){ err=e.message; break; }
-  }
-  const done=cs.filter(c=>c.link);
-  // copy dạng "tên món <tab> link": dán vào bảng tính ra 2 cột
-  const cp=done.length && await copy(done.map(c=>mname(c)+'\t'+c.link).join('\n'));
-  mhint.textContent=(done.length ? done.length+' ảnh có link, hết hạn '+new Date(Math.min(...done.map(c=>c.exp))*1000)
-      .toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'})+(cp?'. Đã copy cả danh sách (tên món, link).':'.')
-      +' Bấm link dưới ảnh để copy riêng; file zip có thêm cột link trong CSV.' : '')
-    +(err ? ' Dừng vì lỗi: '+err+'.' : '');
-  mcount();
-};
-
-/* ---------- Gemini (tuỳ chọn): người dùng tự điền key, trang gọi thẳng Google (API mở CORS), không qua máy nào ---------- */
-const GEM='https://generativelanguage.googleapis.com/v1beta', gemk=document.getElementById('gemk'), gemm=document.getElementById('gemm'),
-      gemu=document.getElementById('gemu'), gemd=document.getElementById('gemd'), mgem=document.getElementById('mgem');
-// Hạn mức free tier mỗi key mỗi ngày (đo 09–11/2026). API không trả số lượt còn lại nên trang tự đếm; null = chưa rõ.
-// shortcut: số cứng theo họ model, Google đổi hạn mức thì sửa ở đây.
-const gemRpd=m=>/gemma/.test(m)?14400 : /flash-lite/.test(m)?500 : /flash/.test(m)?20 : null;
-const gemRpm=m=>/gemma/.test(m)?30 : /flash-lite/.test(m)?15 : /flash/.test(m)?5 : null;   // free tier, lượt/phút
-const ptDay=()=>new Date().toLocaleDateString('en-CA',{timeZone:'America/Los_Angeles'});   // Google đặt lại hạn mức lúc 0h giờ Mỹ
-let gst={}; try{ gst=JSON.parse(localStorage.getItem('gpv-gemini'))||{}; }catch(e){}
-const gsave=()=>{ try{ localStorage.setItem('gpv-gemini',JSON.stringify(gst)); }catch(e){} };
-// Claude: giá $ mỗi 1M token vào/ra (bảng giá 11/2026). Không có free tier nên trang đếm tiền thay cho lượt.
-const CLM={'claude-opus-5-5':[4,20],'claude-sonnet-5-5':[2,10],'claude-haiku-5-5':[.1,.5]};
-const isCl=m=>/^claude/.test(m);
-// Key theo model: m là claude-* thì chỉ lấy key sk-ant-, còn lại chỉ key AIza; không truyền m thì lấy cả hai.
-const gkeys=m=>[...new Set(gemk.value.split(/\s+/).filter(k=>
-  m===undefined ? /^(AIza[\w-]{30,}|sk-ant-[\w-]{20,})$/.test(k) : isCl(m) ? /^sk-ant-[\w-]{20,}$/.test(k) : /^AIza[\w-]{30,}$/.test(k)))];
-// Lượt đã dùng hôm nay theo key + model; khoá theo 6 ký tự cuối của key.
-function guse(k,m){ if(gst.day!==ptDay()){ gst.day=ptDay(); gst.use={}; } return gst.use[k.slice(-6)+' '+m] ||= {n:0}; }
-const gcool={};   // key -> lúc hết nghỉ (hết lượt phút, quá tải); chỉ sống trong tab
-const gbusy={};   // key -> số request đang chạy (đọc song song nhiều trang)
-const gsent={};   // key -> lúc gửi các request trong 60 giây qua: giữ nhịp dưới hạn mức/phút thay vì ăn 429 rồi mới nghỉ
-function gdraw(){
-  const m=gemm.value, lim=gemRpd(m), cl=isCl(m);
-  gemu.replaceChildren(...gkeys(m).map(k=>{ const u=guse(k,m), w=(gcool[k]||0)-Date.now(), d=document.createElement('div');
-    d.textContent='…'+k.slice(-4)+': '+(cl ? u.n+' lượt hôm nay, ~$'+(u.usd||0).toFixed(3) : u.n+'/'+(lim??'?')+' lượt hôm nay')+' · '
-      +(u.bad ? 'key sai hoặc bị khoá' : u.out ? (cl ? 'hết tiền trong tài khoản' : 'hết lượt hôm nay') : w>0 ? 'nghỉ '+Math.ceil(w/1000)+' giây' : 'còn lượt');
-    return d; }));
-  mgemShow();
-}
-function mgemShow(){
-  const p=mdocs.reduce((n,d)=>n+d.doc.numPages,0);
-  mgem.hidden=!p || !gkeys().length; mgem.textContent=(isCl(gemm.value) ? 'Claude' : 'Gemini')+' đọc tên món + viết menu ('+p+' trang)';
-}
-setInterval(()=>{ if(gemd.open && Object.values(gcool).some(t=>t>Date.now()-1000)) gdraw(); },1000);   // đếm ngược giây nghỉ
-let gms=['gemini-3.5-flash-lite','gemini-3.1-flash-lite','gemini-3.5-flash'];   // trước khi có key Gemini để hỏi danh sách
-// Có key loại nào thì hiện model loại đó (chưa có key nào thì hiện Gemini).
-function gfill(){
-  const g=gkeys('gemini').length, c=gkeys('claude').length, ms=[...(g || !c ? gms : []), ...(c ? Object.keys(CLM) : [])];
-  const cur=gst.model||ms[0];
-  gemm.replaceChildren(...ms.map(m=>new Option(m+(CLM[m] ? ' · $'+CLM[m][0]+' / $'+CLM[m][1]+' mỗi 1M token vào/ra'
-    : gemRpd(m) ? ' · '+gemRpd(m)+' lượt/ngày' : ''),m)));
-  gemm.value=ms.includes(cur) ? cur : ms[0];
-}
-// Danh sách model lấy theo key đầu tiên; bỏ model không đọc ảnh ra chữ được (TTS, tạo ảnh, agent…).
-async function gmodels(){
-  const k=gkeys('gemini')[0]; if(!k) return;
-  try{
-    const j=await (await fetch(GEM+'/models?pageSize=200',{headers:{'x-goog-api-key':k},signal:AbortSignal.timeout(15000)})).json();
-    const ms=(j.models||[]).filter(x=>x.supportedGenerationMethods.includes('generateContent') && /^models\/(gemini|gemma)-/.test(x.name)
-      && !/tts|image|banana|robotics|computer|research|transcribe|customtools|omni|antigravity/.test(x.name)).map(x=>x.name.slice(7));
-    if(ms.length){ gms=ms; gfill(); gdraw(); }
-  }catch(e){}
-}
-gemk.value=gst.keys||''; gfill(); gdraw(); gmodels();
-gemk.onchange=()=>{ gst.keys=gemk.value.trim(); gsave(); gfill(); gdraw(); gmodels(); };
-gemm.onchange=()=>{ gst.model=gemm.value; gsave(); gdraw(); };
-// Gọi một lượt: chọn key còn lượt, ít dùng nhất; 429 theo phút / 5xx thì cho key nghỉ rồi xoay sang key khác,
-// 429 theo ngày (đã xác nhận, xem dưới) thì gạch key đó tới hết ngày. Lỗi có .fatal = không key nào dùng được nữa, dừng hẳn.
-// Claude: gọi thẳng api.anthropic.com từ trình duyệt (cần header direct-browser-access), ép JSON đúng schema bằng output_config.
-const clFetch=(k,m,img,prompt)=>fetch('https://api.anthropic.com/v1/messages',{method:'POST',
-  headers:{'x-api-key':k,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true','content-type':'application/json',
-    ...(/opus|sonnet/.test(m) ? {'anthropic-beta':'server-side-fallback-2026-07-01'} : {})},
-  body:JSON.stringify({model:m, max_tokens:16000,
-    ...(/opus|sonnet/.test(m) ? {fallbacks:'default'} : {}),   // bị bộ lọc an toàn từ chối nhầm thì Anthropic tự chạy lại bằng model dự phòng
-    output_config:{format:{type:'json_schema',schema:jsch(GEM_SCHEMA)}},
-    messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:'image/jpeg',data:img}},{type:'text',text:prompt}]}]}),
-  signal:AbortSignal.timeout(300000)});   // Opus có suy nghĩ, trang dày có thể quá 2 phút
-async function gemCall(img, prompt, onWait){
-  const m=gemm.value, cl=isCl(m), who=cl ? 'Claude' : 'Gemini', fatal=msg=>Object.assign(new Error(msg),{fatal:true}), t0=Date.now();
-  // Một key free tier hết lượt/phút sau ~15 trang: đợi theo retryDelay thay vì đếm lần thử, chỉ bỏ cuộc sau 6 phút
-  for(let n5=0; Date.now()-t0<360000;){
-    const ks=gkeys(m).filter(k=>{ const u=guse(k,m); return !u.out && !u.bad; });    if(!ks.length) throw fatal(!gkeys(m).length ? 'chưa có key '+who
-      : cl ? 'mọi key Claude đều sai, bị khoá hoặc hết tiền' : 'mọi key đã hết lượt hôm nay với '+m+' (đổi model khác hoặc thêm key)');
-    const rpm=!cl && gemRpm(m) && gemRpm(m)-1, free=k=>{ const s=gsent[k]=(gsent[k]||[]).filter(t=>t>Date.now()-60000);
-      return Math.max(gcool[k]||0, Date.now(), rpm && s.length>=rpm ? s[s.length-rpm]+60000 : 0); };
-    // các luồng song song: ưu tiên key đang chạy ít request nhất để chia đều tải
-    ks.sort((a,b)=>free(a)-free(b) || (gbusy[a]||0)-(gbusy[b]||0) || guse(a,m).n-guse(b,m).n);
-    const k=ks[0], w=free(k)-Date.now();
-    if(w>0){ onWait&&onWait(Math.ceil(w/1000)); await new Promise(r=>setTimeout(r,w)); continue; }   // chọn lại key sau khi đợi
-    let r; gbusy[k]=(gbusy[k]||0)+1; gsent[k].push(Date.now());
-    try{ r=await (cl ? clFetch(k,m,img,prompt) : fetch(GEM+'/models/'+m+':generateContent',{method:'POST',
-      body:JSON.stringify({contents:[{parts:[{inlineData:{mimeType:'image/jpeg',data:img}},{text:prompt}]}],generationConfig:gcfg(m)}),
-      headers:{'x-goog-api-key':k,'Content-Type':'application/json'},signal:AbortSignal.timeout(120000)})); }
-    catch(e){ gcool[k]=Date.now()+5000; continue; }   // mạng chập hoặc quá hạn chờ: thử lại, có thể bằng key khác
-    finally{ gbusy[k]--; }
-    const u=guse(k,m);
-    if(cl){
-      if(r.ok){
-        const j=await r.json(), us=j.usage||{}, p=CLM[m]||[0,0];
-        u.n++; u.usd=(u.usd||0)+((us.input_tokens||0)*p[0]+(us.output_tokens||0)*p[1])/1e6; gsave(); gdraw();
-        if(j.stop_reason==='max_tokens') throw new Error('Claude trả thiếu (bị cắt vì quá dài)');
-        if(j.stop_reason==='refusal') throw new Error('Claude từ chối đọc trang này');
-        const t=(j.content||[]).filter(b=>b.type==='text').map(b=>b.text).join('');
-        if(!t) throw new Error('Claude không trả nội dung ('+j.stop_reason+')');
-        return t;
-      }
-      const msg=((await r.json().catch(()=>({}))).error||{}).message||'';
-      if(r.status===401 || r.status===403) u.bad=true;
-      else if(r.status===400 && /credit balance/i.test(msg)) u.out=true;
-      else if(r.status===429) gcool[k]=Date.now()+(parseFloat(r.headers.get('retry-after'))||30)*1000;
-      else if(r.status>=500) gcool[k]=Date.now()+Math.min(60000,4000*2**n5++);   // 529 overloaded, 500…
-      else throw new Error(msg||'HTTP '+r.status);
-      gsave(); gdraw(); continue;
-    }
-    if(r.ok){
-      u.n++; delete u.pd; gsave(); gdraw();
-      const j=await r.json(), c=j.candidates&&j.candidates[0];
-      const t=c&&c.content&&(c.content.parts||[]).filter(p=>!p.thought).map(p=>p.text||'').join('');
-      if(!t) throw new Error('Gemini không trả nội dung ('+((c&&c.finishReason)||(j.promptFeedback&&j.promptFeedback.blockReason)||'?')+')');
-      if(c.finishReason==='MAX_TOKENS') throw new Error('Gemini trả thiếu (bị cắt vì quá dài)');
-      return t;
-    }
-    const e=(await r.json().catch(()=>({}))).error||{}, det=e.details||[];
-    if(r.status===429){
-      // Gửi dồn dập Google cũng hay trả nhầm "PerDay" (thử 18 request: 4 lỗi PerDay, 14 qua, mới dùng 256/500).
-      // Chỉ tin khi đã đếm gần đủ hạn mức ngày, hoặc lỗi PerDay kéo dài 3 phút không lượt nào qua; không thì nghỉ 1 phút.
-      if(/PerDay/.test(det.flatMap(d=>d.violations||[]).map(v=>v.quotaId).join(' '))){ const lim=gemRpd(m); u.pd||=Date.now();
-        if(lim && u.n>=lim*.95 || Date.now()-u.pd>180000) u.out=true; else gcool[k]=Date.now()+60000; }
-      else gcool[k]=Date.now()+(parseFloat((det.find(d=>d.retryDelay)||{}).retryDelay)||30)*1000;
-    }else if(r.status===403 || (r.status===400 && /API.?key/i.test(e.message||''))) u.bad=true;
-    else if(r.status>=500) gcool[k]=Date.now()+Math.min(60000,4000*2**n5++);   // 503 "high demand": lùi 4s, 8s, 16s… tối đa 1 phút
-    else throw new Error(e.message||'HTTP '+r.status);
-    gsave(); gdraw();
-  }
-  throw new Error(who+' quá tải hơn 6 phút');
-}
-// Vẽ trang (cạnh dài ≤1600px) kèm khung đỏ đánh số quanh từng ảnh đã cắt, để Gemini nói ảnh #i là món nào.
-async function gemPage(page,cs){
-  const v1=page.getViewport({scale:1}), k=Math.min(2,1600/Math.max(v1.width,v1.height)), vp=page.getViewport({scale:k});
-  const c=document.createElement('canvas'); c.width=Math.round(vp.width); c.height=Math.round(vp.height);
-  const g=c.getContext('2d'); await page.render({canvasContext:g,viewport:vp}).promise;
-  g.lineWidth=4; g.font='bold 26px sans-serif'; g.textBaseline='top';
-  cs.forEach((cd,i)=>{ const b=cd.b, x=b[0]*k, y=b[1]*k, t='#'+(i+1);
-    g.strokeStyle='#e00'; g.strokeRect(x,y,(b[2]-b[0])*k,(b[3]-b[1])*k);
-    g.fillStyle='#e00'; g.fillRect(x,y,g.measureText(t).width+12,32); g.fillStyle='#fff'; g.fillText(t,x+6,y+3); });
-  return c.toDataURL('image/jpeg',.85).split(',')[1];
-}
-const GEM_PROMPT=(n,text)=>`Ảnh là một trang menu nhà hàng.${n ? ` Các khung đỏ đánh số #1 đến #${n} là ảnh món đã được cắt ra.` : ''}
-${text ? `Chữ trích từ lớp text của PDF (đúng chính tả: chép tên và giá từ đây; thứ tự có thể lệch, bố cục thì xem ảnh):
-"""
-${text}
-"""
-` : ''}Đọc HẾT mọi món trên trang (mọi cột, chữ nhỏ, món không có ảnh), không bỏ món nào. Trả về JSON:
-- sections: các mục món trên trang theo thứ tự đọc, mỗi mục {name, kind, price, set, set_price, set_terms, choose, items}.
-  kind: "food" (món gọi lẻ, mỗi món một giá), "drink" (đồ uống: bia, rượu, vang, cocktail, nước, trà, cà phê),
-  "set" (thuộc một set menu / combo / buffet / tasting menu bán theo MỘT giá chung cho cả set hoặc mỗi người).
-  Với kind "set": set là tên set (mọi mục của cùng một set ghi cùng tên set, kể cả ở trang khác), set_price là giá
-  của set thành số (không thấy giá trên trang thì null), set_terms là các điều kiện in kèm set (giờ áp dụng, tối thiểu
-  mấy người, giá mỗi người, đồ uống kèm...), không có thì []. Kind khác thì set "", set_price null, set_terms [].
-  choose: mục ghi "chọn 1", "choice of", "lựa chọn 2 món" thì là số món được chọn, không thì 0.
-  price của mục: mục in MỘT giá chung cho mọi món trong mục (vd tiêu đề "VEGGIE SIDES" kèm một giá 110) thì là giá đó
-  thành số đầy đủ, món trong mục để price null; không thì null.
-  Mỗi món {name, note, price, price_text, glass, bottle}:
-  name giữ đúng chữ in trên menu (không dịch, không sửa); tên in hai thứ tiếng thì ghép "tên thứ nhất | tên thứ hai"
-  theo thứ tự in; note là mô tả hay ghi chú in kèm món, không có thì "";
-  Món bán nhiều cỡ / khẩu phần hay nhiều lựa chọn, mỗi cái một giá (Regular/Large, S/M/L, 1/3/5 miếng, 100g/200g;
-  Chicken/Prawns, gà/bò/tôm in dưới tên món): mỗi cỡ / lựa chọn là một món riêng, name là "<tên món> - <cỡ hay lựa chọn>"
-  (vd "Riviera Terre - Large", "Thai Green Curry - Prawns"); KHÔNG bao giờ để name chỉ là tên cỡ / lựa chọn, và bỏ dòng
-  tên món gốc không có giá. Dòng gọi thêm in ngay dưới MỘT món ("+ Add Cheese 60", "thêm trứng 10k") không phải món riêng:
-  ghi vào note của món đó (vd note "+ Add Cheese 60").
-  price_text là giá đúng như in; price là giá thành số đầy đủ (menu Việt ghi "290" hay "290k" nghĩa là 290000), không có giá thì null.
-  Món trong set thường không có giá riêng: price null. Đồ uống có giá ly và giá chai thì glass, bottle là hai giá đó
-  (số đầy đủ), price null; không thì glass, bottle null.
-  Món có nhiều mức giá khác thì price_text ghi đủ, price lấy mức đầu. Mục không có tên in trên trang thì name "".
-  Không đưa vào: tên nhà hàng, địa chỉ, hotline, giờ mở cửa, chú thích chung.
-- price_note: ghi chú chung về giá (VAT, phí phục vụ) nếu trang có, không có thì "".
-- images: ${n ? `với mỗi khung #i: {i, name} với name là tên món mà ảnh đó minh hoạ, viết đúng như trong sections; ảnh trang trí, logo, ảnh không gắn với món nào thì name "".` : 'trang không có khung ảnh nào, để mảng rỗng.'}
-Trang không có món nào (bìa, giới thiệu) thì sections rỗng.`;
-const GEM_SCHEMA={type:'OBJECT',required:['sections','images'],properties:{
-  sections:{type:'ARRAY',items:{type:'OBJECT',required:['name','kind','items'],properties:{name:{type:'STRING'},
-    kind:{type:'STRING',enum:['food','drink','set']},price:{type:'NUMBER',nullable:true},set:{type:'STRING'},set_price:{type:'NUMBER',nullable:true},
-    set_terms:{type:'ARRAY',items:{type:'STRING'}},choose:{type:'INTEGER'},
-    items:{type:'ARRAY',items:{type:'OBJECT',required:['name'],properties:{name:{type:'STRING'},note:{type:'STRING'},
-      price:{type:'NUMBER',nullable:true},price_text:{type:'STRING'},
-      glass:{type:'NUMBER',nullable:true},bottle:{type:'NUMBER',nullable:true}}}}}}},
-  price_note:{type:'STRING'},
-  images:{type:'ARRAY',items:{type:'OBJECT',required:['i','name'],properties:{i:{type:'INTEGER'},name:{type:'STRING'}}}}}};
-// Gemma không có chế độ JSON qua API: chỉ dựa vào prompt rồi bóc ```json``` khi parse.
-const gcfg=m=>/^gemini/.test(m) ? {responseMimeType:'application/json',responseSchema:GEM_SCHEMA} : {};
-/*gem-core*/
-// Schema kiểu Gemini -> JSON Schema cho Claude: type viết thường, nullable -> anyOf null, object phải có additionalProperties:false.
-function jsch(s){
-  const o={};
-  for(const [k,v] of Object.entries(s)) if(k!=='nullable') o[k]=k==='type' ? v.toLowerCase() : k==='items' ? jsch(v)
-    : k==='properties' ? Object.fromEntries(Object.entries(v).map(([p,x])=>[p,jsch(x)])) : v;
-  if(o.type==='object') o.additionalProperties=false;
-  return s.nullable ? {anyOf:[o,{type:'null'}]} : o;
-}
-const gsp=s=>String(s||'').replace(/\s+/g,' ').trim();   // Gemini giữ cả xuống dòng trong tên song ngữ
-const gnum=v=>typeof v==='number' && v>0 ? v : 0;
-// số trong chuỗi giá: "1,288" / "1.200.000" / "1'500" là phân cách nghìn, "5,50" là phẩy thập phân
-const gnums=t=>(String(t).match(/\d+(?:[.,'’]\d+)*/g)||[]).map(x=>/^\d{1,3}([.,'’]\d{3})+$/.test(x) ? +x.replace(/[.,'’]/g,'') : +x.replace(',','.'));
-// Cùng khuôn với menuJson: {name, note?, price?, price_text?}, đồ uống ly/chai thì {glass?, bottle?} thay cho price
-const gitem=x=>{ const it={name:gsp(x.name)}; if(gsp(x.note)) it.note=gsp(x.note);
-  if(gnum(x.glass)||gnum(x.bottle)){ if(gnum(x.glass)) it.glass=x.glass; if(gnum(x.bottle)) it.bottle=x.bottle; }
-  else if(gnum(x.price)) it.price=x.price;
-  if(gsp(x.price_text) && gsp(x.price_text)!==String(x.price)) it.price_text=gsp(x.price_text); return it; };
-// Chữ một trang ({s,x,y,h,w} như menuJson) xếp lại thành dòng, gửi kèm ảnh để Gemini chép tên/giá đúng từng chữ
-function gtext(texts){
-  const L=[];
-  for(const t of [...texts].sort((a,b)=>a.y-b.y || a.x-b.x)){
-    const l=L.find(l=>Math.abs(l.y-t.y)<Math.max(2,t.h*.5)); if(l) l.t.push(t); else L.push({y:t.y,t:[t]}); }
-  return L.map(l=>l.t.sort((a,b)=>a.x-b.x).reduce((s,t,i,a)=>{ const p=a[i-1];
-    return s+(p && !(p.w!=null && t.x-(p.x+p.w)<t.h*.15) ? ' ' : '')+t.s; },'').replace(/\s+/g,' ').trim())
-    .filter(Boolean).join('\n').slice(0,15000);
-}
-// Mảnh chữ đứng riêng trông như giá ("320", "1.050", "— 280", "185.000++", "£9.95"): thước đo xem Gemini có sót món không.
-// Bỏ số nguyên < 10 (số trang, số miếng).
-const GPRICE=/^(?:[$£€₫]|VND|USD)?\s*(?:\d{1,3}(?:[.,'’]\d{3})*(?:[.,]\d{1,2})?|\d{4,7})\s*(?:k|K|đ|₫|VND|VNĐ|\+\+?)?$/;
-// Số có chữ (tên món, không phải đơn vị giá) đứng sát ngay bên phải là số thứ tự món ("88 Bún Thịt Nướng"): bỏ.
-const gnoname=(t,texts)=>t.w==null || !texts.some(u=>/\p{L}{2,}/u.test(u.s) && !/^\s*(vn[dđ]|usd|net)/i.test(u.s)
-  && Math.abs(u.y-t.y)<Math.max(2,t.h*.5) && u.x>=t.x+t.w-1 && u.x-(t.x+t.w)<t.h*1.5);
-// Giá in hai mảnh, phần lẻ in nhỏ sát bên ("$ 19." + "80"): ghép lại, nếu không "80" bị tính là giá Gemini bỏ sót.
-const gjoin=texts=>{ const used=new Set(); return texts.map(t=>{ if(t.w==null || !/\d[.,]\s*$/.test(t.s)) return t;
-  const u=texts.find(u=>!used.has(u) && u.w!=null && /^\s*\d{1,2}\s*$/.test(u.s) && Math.abs(u.y-t.y)<t.h*.6
-    && u.x-(t.x+t.w)>-1 && u.x-(t.x+t.w)<t.h*.5);
-  if(!u) return t; used.add(u); return {...t, s:t.s.trim()+u.s.trim(), w:u.x+u.w-t.x}; }).filter(t=>!used.has(t)); };
-const gprices=texts=>(texts=gjoin(texts)).filter(t=>gnoname(t,texts)).map(t=>gsp(t.s).replace(/^[—–\-.…·:\s]+/,'')).filter(s=>GPRICE.test(s))
-  .map(s=>gnums(s)[0]).filter(v=>v>=10 || v%1);
-// Giá có trên trang mà không thấy đâu trong JSON Gemini trả (so cả dạng đã nhân 1000)
-const gmiss=(truth,j)=>{ const s=new Set(); for(const v of gnums(JSON.stringify(j))){ s.add(v); s.add(v/1000); }
-  return [...new Set(truth)].filter(v=>!s.has(v)); };
-// Gom mục mọi trang của một PDF thành các menu: món lẻ → a_la_carte, đồ uống → beverage, mỗi set có giá → một set_menu
-// (set không thấy giá ở trang nào thì trả về a_la_carte). taken: tên menu đã dùng, để tên không trùng giữa các PDF.
-function gemMenus(name, pages, taken=new Set()){
-  const food=[], drink=[], sets=new Map(), nums=[]; let note='';
-  const add=(secs,s,items)=>{ const last=secs[secs.length-1], n=gsp(s.name)||(last ? last.name : ''), c=Math.max(0,Math.round(s.choose||0));
-    if(last && last.name===n && (last.choose||0)===c) last.items.push(...items);
-    else secs.push(Object.assign({name:n}, c ? {choose:c} : {}, {items})); };
-  for(const j of pages){
-    if(!note && gsp(j.price_note)) note=gsp(j.price_note);
-    for(const s of j.sections||[]){
-      const items=(s.items||[]).filter(x=>x && gsp(x.name)).map(gitem); if(!items.length) continue;
-      // mục in một giá chung ("VEGGIE SIDES … 110"): món nào chưa có giá thì nhận giá đó
-      if(s.kind!=='set' && gnum(s.price)) for(const it of items) if(!it.price && !it.glass && !it.bottle) it.price=s.price;
-      // flash-lite hay bỏ trống ly/chai (hoặc chỉ điền ly) khi menu in nhiều cỡ ly ("5,50 / 7,25 / 19,95", "320 / 1'500"):
-      // số đầu là ly, số cuối là chai
-      if(s.kind==='drink') for(const it of items) if(!it.price && !(it.glass && it.bottle) && /\//.test(it.price_text||'')){
-        const v=gnums(it.price_text); if(v.length>=2){ it.glass=v[0]; it.bottle=v[v.length-1]; } }
-      for(const it of items) for(const k of ['price','glass','bottle']) if(it[k]) nums.push([it,k]);
-      if(s.kind!=='set') { add(s.kind==='drink' ? drink : food, s, items); continue; }
-      const k=gsp(s.set)||gsp(s.name); if(!sets.has(k)) sets.set(k,{secs:[],terms:[]}); const t=sets.get(k);
-      if(!t.price && gnum(s.set_price)){ t.price=s.set_price; nums.push([t,'price']); }
-      for(const x of s.set_terms||[]) if(gsp(x) && !t.terms.includes(gsp(x))) t.terms.push(gsp(x));
-      add(t.secs, s, items);
-    }
-  }
-  // menu ghi giá theo nghìn đồng ("290" = 290.000): flash-lite lúc nhân lúc không, nên PDF đã có giá ≥ 10.000 thì nhân nốt
-  if(nums.some(([o,k])=>o[k]>=10000)) for(const [o,k] of nums) if(o[k]<10000){ if(o.name && k==='price') o.price_text??=String(o.price); o[k]*=1000; }
-  const uniq=n=>{ let u=n, i=2; while(taken.has(u)) u=n+' ('+(i++)+')'; taken.add(u); return u; },
-        pn=note ? {price_note:note} : {}, out=[];
-  for(const t of sets.values()) if(!t.price) food.push(...t.secs);
-  if(food.length) out.push({name:uniq(name), type:'a_la_carte', source_url:null, content:{sections:food, ...pn}});
-  for(const [k,t] of sets) if(t.price) out.push({name:uniq(k), type:'set_menu', source_url:null,
-    content:Object.assign({price:t.price, sections:t.secs}, t.terms.length ? {terms:t.terms} : {}, pn)});
-  if(drink.length) out.push({name:uniq(name+' - Đồ uống'), type:'beverage', source_url:null, content:{sections:drink, ...pn}});
-  return out;
-}
-/*/gem-core*/
-// đánh số khung theo thứ tự đọc (trên xuống, trái sang): số lộn xộn thì flash-lite hay gán tên nhầm khung
-const gcards=(d,pn)=>[...mgrid.children].filter(c=>c.pdf===d.slug && c.pn===pn)
-  .sort((a,b)=>Math.abs(a.b[1]-b.b[1])<30 ? a.b[0]-b.b[0] : a.b[1]-b.b[1]);
-// Đọc một trang: JSON hỏng / bị cắt thì đọc lại (tối đa 3 lượt); còn giá in trên trang mà JSON không có
-// thì đọc lại MỘT lần kèm danh sách giá bị sót, giữ bản sót ít hơn. Trả {j, miss}.
-async function gemRead(d,pn,cs,wait){
-  const img=await gemPage(await d.doc.getPage(pn),cs), tx=d.tx[pn]||[], text=gtext(tx), truth=gprices(tx).filter(v=>v!==pn);
-  let best=null, hint='', err=null;
-  for(let a=0; a<3; a++){
-    try{
-      const t=await gemCall(img, GEM_PROMPT(cs.length,text)+hint, wait);
-      const j=JSON.parse(t.replace(/^\s*```(?:json)?|```\s*$/g,'')), miss=gmiss(truth,j);
-      if(!best || miss.length<best.miss.length) best={j,miss};
-      if(!best.miss.length || hint) break;
-      hint=`\nLần đọc trước bỏ sót: các số ${best.miss.join(', ')} in trên trang nhưng không có trong JSON. Đọc lại CẢ trang,`
-        +` thêm đủ các món mang những giá đó (số nào không phải giá món thì thôi).`;
-    }catch(e){ if(e.fatal) throw e; err=e; if(best) break; }
-  }
-  if(!best) throw err;
-  return best;
-}
-const gcache=new Map();   // kết quả từng trang của lượt mở PDF hiện tại: bấm lại nút thì chỉ đọc những trang chưa có
-mgem.onclick=async()=>{
-  const run=mrun, m=gemm.value, total=mdocs.reduce((n,d)=>n+d.doc.numPages,0), menus=[], taken=new Set(), jobs=[];
-  for(const k of gcache.keys()) if(!k.startsWith(run+'|')) gcache.delete(k);
-  const key=(d,pn,cs)=>[run,d.slug,pn,cs.length,m].join('|'), wait=s=>{ mhint.textContent='Mọi key đang nghỉ, đợi '+s+' giây…'; };
-  for(const d of mdocs) for(let pn=1; pn<=d.doc.numPages; pn++) jobs.push([d,pn]);
-  let named=0, err='', fatal=false, fails=[];
-  mgem.disabled=true;
-  // lượt 2 đọc lại các trang lỗi ở lượt 1 (thường là 503/429 dồn dập), lúc đó key đã nghỉ đủ
-  for(let pass=0; pass<2 && !fatal; pass++){
-    const list=pass ? fails : jobs; fails=[];
-    // Đọc song song: N luồng cùng rút trang từ hàng đợi. 4 luồng mỗi key, tối đa 8: nhiều hơn chỉ ăn 429 hết lượt/phút.
-    let next=0, done=0;
-    const N=Math.min(8, 4*gkeys(m).length, list.length);
-    const show=()=>{ mhint.textContent=(isCl(m) ? 'Claude' : 'Gemini')+' ('+m+') '+(pass ? 'đọc lại trang lỗi' : 'đang đọc')
-      +' song song '+N+' luồng: xong '+done+'/'+list.length+' trang…'; };
-    show();
-    await Promise.all(Array.from({length:N}, async()=>{
-      while(next<list.length && !fatal && run===mrun){
-        const [d,pn]=list[next++], cs=gcards(d,pn), k=key(d,pn,cs);
-        if(!gcache.has(k)){
-          try{ const r=await gemRead(d,pn,cs,wait); if(run===mrun) gcache.set(k,r); }
-          catch(e){ err=e.message; fails.push([d,pn]); if(e.fatal) fatal=true; }
-        }
-        done++; if(run===mrun) show();
-      }
-    }));
-    if(run!==mrun) return;   // đã mở PDF khác giữa chừng
-  }
-  const left=[], warn=[], where=(d,pn)=>(mdocs.length>1 ? d.name+' ' : '')+'tr.'+pn;
-  for(const d of mdocs){
-    const pages=[];
-    for(let pn=1; pn<=d.doc.numPages; pn++){
-      const cs=gcards(d,pn), r=gcache.get(key(d,pn,cs));
-      if(!r){ left.push(where(d,pn)); continue; }
-      pages.push(r.j); if(r.miss.length) warn.push(where(d,pn)+' ('+r.miss.join(', ')+')');
-      for(const x of r.j.images||[]){ const c=cs[x.i-1]; if(c && x.name && x.name.trim()){ c.querySelector('input[type=text]').value=x.name.trim(); named++; } }
-    }
-    menus.push(...gemMenus(d.name.replace(/\.pdf$/i,''), pages, taken));
-  }
-  mgem.disabled=false;
-  const items=menus.reduce((n,x)=>n+x.content.sections.reduce((k,s)=>k+s.items.length,0),0);
-  if(items){ mjs={schema_version:1, menus}; mjson.textContent='Tải JSON menu ('+items+' món, '+(isCl(m) ? 'Claude' : 'Gemini')+')'; mjson.hidden=false; }
-  mhint.textContent=(left.length ? '⚠ CHƯA ĐỦ: '+left.length+' trang chưa đọc được ('+left.join(', ')+') vì '+(err || 'ảnh món trên trang vừa đổi trong lúc đọc')
-      +'. Bấm lại nút đọc menu để đọc tiếp riêng các trang này. ' : (isCl(m) ? 'Claude' : 'Gemini')+' xong. ')
-    +named+' ảnh có tên món, '+items+' món trong JSON menu.'
-    +(warn.length ? ' Nên soát: số in trên trang mà JSON không có ở '+warn.join('; ')+'.' : '')+' Rà lại trước khi tải.';
-  mdrop0.hidden=[...mgrid.children].every(c=>mname(c));
-};
-
-/* ---------- up ảnh lấy link: cùng máy chủ ảnh tạm với Menu PDF, mỗi ảnh một link 7 ngày ---------- */
-const usec=document.querySelector('[data-tab=up]'), udrop=document.getElementById('udrop'), ulist=document.getElementById('ulist'),
-      uhint=document.getElementById('uhint'), uf=document.getElementById('uf'), ukey=document.getElementById('ukey'),
-      ukeyd=document.getElementById('ukeyd'), ucopy=document.getElementById('ucopy');
-// Một khoá cho cả hai tab: sửa ô bên này thì ô bên kia đổi theo.
-ukey.value=mkey.value;
-ukey.onchange=()=>{ mkey.value=ukey.value.trim(); mkey.onchange(); };
-mkey.addEventListener('change',()=>{ ukey.value=mkey.value; });
-const UMAX=10*1024*1024;   // = MAXUP trong fbrelay.py
-// Máy chủ chỉ nhận JPEG ≤10 MB: ảnh khác thì vẽ lại ra JPEG (nền trắng thay chỗ trong suốt), quá cỡ thì thu nhỏ dần.
-async function toJpeg(f){
-  if(f.type==='image/jpeg' && f.size<=UMAX) return f;
-  const bm=await createImageBitmap(f).catch(()=>{ throw new Error('trình duyệt không đọc được định dạng này'); });
-  let s=1, b;
-  try{
-    do{
-      const cv=document.createElement('canvas'); cv.width=Math.round(bm.width*s); cv.height=Math.round(bm.height*s);
-      const g=cv.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,cv.width,cv.height); g.drawImage(bm,0,0,cv.width,cv.height);
-      b=await new Promise(r=>cv.toBlob(r,'image/jpeg',.92));
-      if(!b) throw new Error('ảnh quá lớn, trình duyệt không vẽ lại được');
-      s*=Math.sqrt(UMAX/b.size)*.9;
-    }while(b.size>UMAX);
-  }finally{ bm.close(); }
-  return b;
-}
-const kb=n=>n<1048576 ? Math.round(n/1024)+' KB' : (n/1048576).toFixed(1)+' MB';
-function ucount(){ const n=[...ulist.children].filter(l=>l.link).length; ucopy.hidden=!n; ucopy.textContent='Copy tất cả link ('+n+')'; }
-// Một ô ảnh gọn như tab xem ảnh: bấm ảnh mở bản đã tải, nút dưới ảnh copy link (khoá tới khi có link).
-function utile(list,name,src,n){
-  const li=document.createElement('li'); li.className='card ut'; li.title=name;
-  const a=document.createElement('a'); a.className='box'; a.target='_blank'; a.rel='noopener noreferrer';
-  const img=new Image(); img.alt=name; img.loading='lazy'; img.src=a.href=src;
-  const no=document.createElement('div'); no.className='no'; no.textContent=n;
-  const st=document.createElement('div'); st.className='st dim';
-  a.append(img,st,no);
-  const foot=document.createElement('div'); foot.className='foot';
-  const cb=document.createElement('button'); cb.className='ucp'; cb.type='button'; cb.disabled=true; cb.textContent='Đang chờ…';
-  // Tên ảnh là thứ người dùng cần nhìn; bấm tên hay icon đều copy link.
-  const ci=document.createElement('button'); ci.className='x cp'; ci.type='button'; ci.disabled=true; ci.innerHTML=CPI;
-  ci.title='Copy link'; ci.setAttribute('aria-label','Copy link '+name);
-  cb.onclick=ci.onclick=()=>copy(li.link).then(ok=>{ cb.textContent=ok?'Đã copy link':'Copy không được'; ci.textContent=ok?'✓':'!';
-    // Ảnh nào đã copy giữ dấu ✓ trước tên; ảnh vừa copy gần nhất có viền sáng (chỉ một ảnh).
-    if(ok){ document.querySelector('.ut.cpl')?.classList.remove('cpl'); li.classList.add('cpd','cpl'); }
-    ci.classList.toggle('ok',ok); setTimeout(()=>{ cb.textContent=name; ci.innerHTML=CPI; ci.classList.remove('ok'); },900); });
-  // Icon nằm trên li, không trong thẻ a: bấm copy mà không mở ảnh (nút trong <a> cũng là HTML sai).
-  foot.append(cb); li.append(a,foot,ci); list.append(li);
-  return {li,a,img,st,cb,ci};
-}
-function udone({li,a,st,cb,ci},e,note=''){
-  li.link=a.href=e.url; li.classList.add('done'); cb.disabled=ci.disabled=false; cb.textContent=e.name; cb.title='Bấm để copy link'; st.textContent=e.name+(e.meta?'\n'+e.meta:'');
-  li.title=[e.name, e.url, note+'hết hạn '+new Date(e.expires*1000).toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'})].join('\n');
-}
-// Lịch sử up nằm trong trình duyệt này (không có tài khoản): mở lại trang vẫn thấy các link còn hạn, mới nhất trước.
-// shortcut: chỉ thấy trên đúng máy + trình duyệt đã up; muốn xem trên máy khác thì cần mã ID lưu phía máy chủ.
-const UHK='gpv-uphist', uhl=document.getElementById('uhl');
-const uhget=()=>{ try{ return (JSON.parse(localStorage.getItem(UHK))||[]).filter(e=>e.expires>Date.now()/1000); }catch(e){ return []; } };
-const uhsave=h=>{ try{ localStorage.setItem(UHK,JSON.stringify(h.slice(0,500))); }catch(e){} };
-const uhclr=document.getElementById('uhclr');
-// Luôn hiện mục (ẩn khi rỗng thì người dùng không biết có tính năng này); rỗng thì nói rõ từ giờ sẽ lưu.
-const uhsum=n=>{ document.getElementById('uhs').textContent='Lịch sử ảnh đã up, còn hạn ('+n+')'
-  +(n?'':' – chưa có, ảnh bạn up từ giờ sẽ hiện ở đây'); uhclr.hidden=!n; };
-function uhadd(e){ const t=utile(uhl,e.name,e.url,uhl.children.length+1); uhl.prepend(t.li); udone(t,e); }   // mới nhất lên đầu, số lớn nhất
-const uhshow=h=>{ uhl.replaceChildren(); h.slice().reverse().forEach(uhadd); uhsum(h.length); };
-// Mã lịch sử: 12 ký tự ngẫu nhiên tạo ở lần up đầu, máy chủ ghi ảnh theo mã; máy khác nhập mã thì gộp lịch sử về.
-const UIDK='gpv-upid', UIDA='ABCDEFGHJKMNPQRSTUVWXYZ23456789';   // bỏ I L O 0 1 cho khỏi gõ nhầm
-const uidv=document.getElementById('uidv'), uidcp=document.getElementById('uidcp'), uidmsg=document.getElementById('uidmsg');
-const uidget=()=>{ try{ return localStorage.getItem(UIDK)||''; }catch(e){ return ''; } };
-const uidfmt=v=>v.replace(/(.{4})(?=.)/g,'$1-');
-function uidshow(){ const v=uidget(); uidv.textContent=v ? uidfmt(v) : 'chưa có, tạo ở lần up đầu'; uidcp.hidden=!v; }
-function uidset(v){ try{ v ? localStorage.setItem(UIDK,v) : localStorage.removeItem(UIDK); }catch(e){} uidshow(); }
-const uidnew=()=>{ const v=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>UIDA[x%UIDA.length]).join(''); uidset(v); return v; };
-async function uhsync(){
-  const v=uidget(); if(!v) return;
-  uidmsg.textContent='Đang lấy lịch sử theo mã…';
-  try{
-    const r=await fetch(IMGUP+'/hist?id='+v,{signal:AbortSignal.timeout(15000)});
-    if(!r.ok) throw new Error(await r.text()||'HTTP '+r.status);
-    const fk=e=>e.url.split('/i/').pop();   // so theo tên file ảnh: cùng ảnh dù tên miền trong link khác nhau
-    const srv=await r.json(), have=new Set(srv.map(fk)), loc=uhget();
-    const m=new Map(); for(const e of [...loc,...srv]) if(!m.has(fk(e))) m.set(fk(e),e);
-    const h=[...m.values()].sort((a,b)=>b.expires-a.expires); uhsave(h); uhshow(h); uidmsg.textContent='';
-    // Link chỉ có trong trình duyệt (up trước khi có mã, hoặc ở máy này trước khi nhập mã): đưa lên mã để máy khác thấy.
-    const miss=loc.filter(e=>!have.has(fk(e)) && e.url.startsWith(IMGUP+'/i/')), k=ukey.value.trim();
-    if(miss.length && k){
-      const p=await fetch(IMGUP+'/hist?id='+v,{method:'POST',body:JSON.stringify(miss.map(({url,name,meta})=>({url,name,meta}))),
-        headers:{'X-Key':k,'Content-Type':'application/json'},signal:AbortSignal.timeout(15000)});
-      if(p.ok){ const n=(await p.json()).added; uidmsg.textContent=n ? 'Đã đưa '+n+' link cũ vào mã này.' : ''; }
-      else uidmsg.textContent='Chưa đưa được link cũ vào mã ('+(p.status===403?'sai khoá máy chủ ảnh':'HTTP '+p.status)+').';
-    }
-  }catch(e){ uidmsg.textContent='Không lấy được lịch sử trên máy chủ ('+e.message+'), đang hiện bản lưu trong trình duyệt.'; }
-}
-uidcp.onclick=()=>copy(uidfmt(uidget())).then(ok=>{ uidcp.textContent=ok?'Đã copy':'Copy không được'; setTimeout(()=>uidcp.textContent='Copy mã',900); });
-document.getElementById('uidf').onsubmit=e=>{
-  e.preventDefault(); const inp=document.getElementById('uidin'), v=inp.value.toUpperCase().replace(/[^A-Z0-9]/g,'');
-  if(!/^[A-HJKMNP-Z2-9]{12}$/.test(v)){ uidmsg.textContent='Mã gồm 12 chữ và số, dạng ABCD-EFGH-JKMN.'; return; }
-  inp.value=''; uidset(v); uhsync();
-};
-// Đã có lịch sử + khoá mà chưa có mã (người dùng từ trước khi có mã): tạo mã luôn, uhsync đưa link cũ lên.
-(()=>{ const h=uhget(); uhsave(h); uhshow(h); if(h.length && ukey.value.trim() && !uidget()) uidnew(); uidshow(); uhsync(); })();
-// Xoá phải quên luôn mã, không thì lần mở trang sau lịch sử trên máy chủ lại gộp về.
-uhclr.onclick=()=>{
-  const v=uidget();
-  if(v && !confirm('Xoá lịch sử và quên mã '+uidfmt(v)+' trên trình duyệt này?\nMuốn xem lại sau thì chép mã trước khi xoá.')) return;
-  try{ localStorage.removeItem(UHK); }catch(e){} uidset(''); uhl.replaceChildren(); uhsum(0);
-  uidmsg.textContent=v ? 'Đã xoá trên trình duyệt này. Ảnh trên máy chủ vẫn tự hết hạn sau 7 ngày; nhập lại mã để xem lại.' : '';
-};
-let uq=Promise.resolve();   // tải lần lượt từng ảnh: mạng nhà upload chậm, dồn cùng lúc thì ảnh nào cũng dễ quá 60 giây
-function uadd(files){
-  files=[...files].filter(f=>f.type.startsWith('image/'));
-  if(!files.length){ uhint.textContent='Không thấy ảnh nào trong số file vừa đưa vào.'; return; }
-  if(!ukey.value.trim()){ ukeyd.open=true; ukey.focus(); uhint.textContent='Dán khoá máy chủ ảnh vào ô bên dưới rồi đưa ảnh vào lại.'; return; }
-  for(const f of files){
-    const t=utile(ulist,f.name,URL.createObjectURL(f),ulist.children.length+1), {li,img,cb}=t;
-    uq=uq.then(async()=>{
-      cb.textContent='Đang tải lên…';
-      try{
-        const b=await toJpeg(f); await img.decode().catch(()=>{});
-        const meta=[img.naturalWidth ? img.naturalWidth+'×'+img.naturalHeight : '', kb(b.size)].filter(Boolean).join(' · ');
-        const fresh=!uidget(), uid=uidget()||uidnew();
-        const r=await fetch(IMGUP+'/up?name='+encodeURIComponent(slug(f.name.replace(/\.[^.]*$/,'')))+'&id='+uid
-          +'&fname='+encodeURIComponent(f.name)+'&meta='+encodeURIComponent(meta),{method:'POST',body:b,
-          headers:{'X-Key':ukey.value.trim(),'Content-Type':'image/jpeg'},signal:AbortSignal.timeout(60000)});
-        if(r.status===403){ ukeyd.open=true; throw new Error('sai khoá'); }
-        if(!r.ok) throw new Error(await r.text()||'HTTP '+r.status);
-        const j=await r.json();
-        const e={url:j.url, expires:j.expires, name:f.name, meta};
-        udone(t,e,b===f?'':'đã đổi sang JPEG · ');
-        uhsave([e,...uhget()]); uhadd(e); uhsum(uhl.children.length);
-        ucount(); if(fresh) uhsync();   // mã vừa tạo: đưa luôn link cũ trong trình duyệt lên mã
-      }catch(e){ cb.textContent='Lỗi: '+e.message; cb.classList.add('bad'); li.title=f.name+'\nLỗi: '+e.message; }
-    });
-  }
-}
-document.getElementById('upick').onclick=()=>uf.click();
-uf.onchange=()=>{ uadd(uf.files); uf.value=''; };
-// Nghe kéo thả trên cả tab: thả lệch xuống danh sách thì trình duyệt cũng không mở ảnh đè lên trang.
-usec.addEventListener('dragover',e=>{ e.preventDefault(); udrop.classList.add('drag'); });
-usec.addEventListener('dragleave',e=>{ if(!usec.contains(e.relatedTarget)) udrop.classList.remove('drag'); });
-usec.addEventListener('drop',e=>{ e.preventDefault(); udrop.classList.remove('drag'); uadd(e.dataTransfer.files); });
-addEventListener('paste',e=>{
-  if(location.hash!=='#up' || !e.clipboardData.files.length) return;   // dán chữ (vd dán khoá) thì để yên
-  e.preventDefault(); uadd(e.clipboardData.files);
-});
-ucopy.onclick=async()=>{
-  const ls=[...ulist.children].filter(l=>l.link).map(l=>l.link);
-  ucopy.textContent=await copy(ls.join('\n')) ? '✓ Đã copy '+ls.length+' link, mỗi link một dòng' : 'Copy không được';
-  setTimeout(ucount,1500);
-};
 
 /* ---------- tải video TikTok / Facebook / YouTube / Instagram từ link Chia sẻ ---------- */
 const dl=document.getElementById('dl'), dlOut=document.getElementById('dlOut'), fbHelp=document.getElementById('fbHelp');

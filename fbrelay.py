@@ -7,11 +7,7 @@
 # /ig?url=<link Instagram>: cùng đường ống yt-dlp cho reel / bài video Instagram công khai.
 # Cần yt-dlp, deno (yt-dlp giải chữ ký YouTube), ffmpeg trong bin/ cạnh file này (bản chạy độc lập, không sudo).
 # Chạy: FB_RELAY_KEY=<khoá> python3 fbrelay.py   (nghe 127.0.0.1:8787, mở ra ngoài qua Cloudflare Tunnel)
-# POST /up?name=<slug> (thân = 1 ảnh JPEG, cần X-Key): lưu vào img/, trả link công khai /i/<mã>.jpg sống 7 ngày
-# để đưa cho bên thứ 3 / CDN. Hết hạn thì 404 và xoá; mỗi lần tải lên dọn luôn ảnh quá hạn.
-# Lịch sử theo mã: /up kèm &id=<mã 12 ký tự>&fname=&meta= thì ghi {url, hạn, tên, cỡ} vào hist/<mã>.json;
-# GET /hist?id=<mã> (không cần khoá — mã ngẫu nhiên ~59 bit chính là chìa) trả các ảnh còn hạn, mới nhất trước.
-import hmac, json, os, re, secrets, shutil, subprocess, tempfile, threading, time, urllib.parse, urllib.request
+import hmac, json, os, re, shutil, subprocess, tempfile, urllib.parse, urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 KEY = os.environ['FB_RELAY_KEY']
@@ -23,35 +19,6 @@ ENV = {**os.environ, 'PATH': BIN + os.pathsep + os.environ.get('PATH', '')}
 # H.264 + AAC (m4a), nét nhất tới 1080p (res = cạnh ngắn, nên Short dọc 1080x1920 vẫn lấy đủ). Trên 1080p
 # YouTube chỉ có VP9/AV1 — nhiều máy phát ra màn đen, nên không lấy.
 YTDLP = [BIN + '/yt-dlp', '--no-playlist', '--no-warnings', '-f', 'bv*+ba/b', '-S', 'vcodec:h264,res:1080,acodec:m4a']
-IMG = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'img')
-TTL, MAXUP, QUOTA = 7 * 86400, 10 << 20, 2 << 30   # sống 7 ngày; 10 MB mỗi ảnh; tổng thư mục tối đa 2 GB
-IMGNAME = re.compile(r'/i/([\w-]{12,80}\.jpg)')
-HIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'hist')
-HID = re.compile(r'[A-HJKMNP-Z2-9]{12}')   # bảng chữ bỏ I L O 0 1 cho khỏi đọc nhầm khi gõ tay
-HLOCK = threading.Lock()                     # một tiến trình, nhiều luồng: khoá chung cho đọc-sửa-ghi file lịch sử
-
-
-def hist_load(hid, now):
-    try:
-        with open(os.path.join(HIST, hid + '.json'), encoding='utf-8') as f:
-            return [e for e in json.load(f) if e.get('expires', 0) > now]
-    except (FileNotFoundError, ValueError):
-        return []
-
-
-def hist_put(hid, new, now):
-    """Gộp bản ghi mới vào lịch sử của mã (trùng link thì giữ bản cũ), mới nhất trước, tối đa 1000."""
-    os.makedirs(HIST, exist_ok=True)
-    p = os.path.join(HIST, hid + '.json')
-    with HLOCK:
-        old = hist_load(hid, now)
-        seen = {e['url'] for e in old}
-        add = [e for e in new if e['url'] not in seen and not seen.add(e['url'])]
-        h = sorted(add + old, key=lambda e: -e['expires'])[:1000]
-        with open(p + '.tmp', 'w', encoding='utf-8') as f:
-            json.dump(h, f, ensure_ascii=False)
-        os.replace(p + '.tmp', p)
-    return len(add)
 
 
 class H(BaseHTTPRequestHandler):
@@ -112,138 +79,7 @@ class H(BaseHTTPRequestHandler):
     def cors(self):
         self.send_header('Access-Control-Allow-Origin', '*')  # trang GitHub Pages gọi chéo miền; khoá vẫn chặn người lạ
 
-    def do_OPTIONS(self):
-        self.send_response(204)
-        self.cors()
-        self.send_header('Access-Control-Allow-Methods', 'POST')
-        self.send_header('Access-Control-Allow-Headers', 'X-Key, Content-Type')
-        self.send_header('Access-Control-Max-Age', '86400')
-        self.end_headers()
-
-    def do_POST(self):
-        if not self.path.startswith(('/up', '/hist?')) or not hmac.compare_digest(self.headers.get('X-Key', ''), KEY):
-            self.send_response(403); self.cors(); self.end_headers(); return
-        n = int(self.headers.get('Content-Length') or 0)
-        if self.path.startswith('/hist?'):
-            return self.hist_add(n)
-        if not 0 < n <= MAXUP:
-            return self.text(413, 'Ảnh phải dưới 10 MB')
-        body = self.rfile.read(n)
-        if body[:3] != b'\xff\xd8\xff':
-            return self.text(415, 'Chỉ nhận ảnh JPEG')
-        os.makedirs(IMG, exist_ok=True)
-        now, used = time.time(), 0
-        for e in os.scandir(IMG):
-            try:
-                if now - e.stat().st_mtime > TTL:
-                    os.unlink(e.path)
-                else:
-                    used += e.stat().st_size
-            except FileNotFoundError:
-                pass  # luồng khác vừa xoá
-        if used + n > QUOTA:
-            return self.text(507, 'Máy chủ hết chỗ, đợi ảnh cũ hết hạn')
-        slug = re.sub(r'[^a-z0-9_-]', '', (urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query).get('name') or [''])[0])[:60]
-        name = secrets.token_urlsafe(9) + ('-' + slug if slug else '') + '.jpg'  # mã ngẫu nhiên: không đoán ra link ảnh khác
-        tmp = os.path.join(IMG, '.' + name)
-        with open(tmp, 'wb') as f:
-            f.write(body)
-        os.replace(tmp, os.path.join(IMG, name))
-        rec = {'url': f'https://{self.headers["Host"]}/i/{name}', 'expires': int(now + TTL)}
-        q = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
-        hid = (q.get('id') or [''])[0]
-        if HID.fullmatch(hid):
-            hist_put(hid, [{**rec, 'name': (q.get('fname') or [''])[0][:120], 'meta': (q.get('meta') or [''])[0][:40]}], now)
-            for f in os.scandir(HIST):  # mã không up thêm gì trong 7 ngày thì mọi ảnh của nó đã hết hạn
-                try:
-                    if now - f.stat().st_mtime > TTL:
-                        os.unlink(f.path)
-                except FileNotFoundError:
-                    pass
-        b = json.dumps(rec).encode()
-        self.send_response(200)
-        self.cors()
-        self.send_header('Content-Type', 'application/json')
-        self.send_header('Content-Length', str(len(b)))
-        self.end_headers()
-        self.wfile.write(b)
-
-    # POST /hist?id=<mã> (cần X-Key), thân = [{url, name, meta}]: đưa link đã up từ trước khi có mã vào lịch sử.
-    # Chỉ nhận link ảnh của chính máy này còn trên đĩa; hạn tính từ file thật, không tin hạn trình duyệt gửi.
-    def hist_add(self, n):
-        hid = (urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query).get('id') or [''])[0]
-        if not HID.fullmatch(hid):
-            return self.text(400, 'Mã không hợp lệ')
-        if not 0 < n <= 256 << 10:
-            return self.text(413, 'Danh sách trống hoặc quá dài')
-        try:
-            items = json.loads(self.rfile.read(n))
-            assert isinstance(items, list)
-        except (ValueError, AssertionError):
-            return self.text(400, 'Cần danh sách JSON')
-        now, new = time.time(), []
-        for it in items[:1000]:
-            m = isinstance(it, dict) and IMGNAME.fullmatch(urllib.parse.urlsplit(str(it.get('url', ''))).path)
-            try:
-                left = m and TTL - (now - os.stat(os.path.join(IMG, m[1])).st_mtime)
-            except FileNotFoundError:
-                left = 0
-            if left and left > 0:
-                new.append({'url': f'https://{self.headers["Host"]}/i/{m[1]}', 'expires': int(now + left),
-                            'name': str(it.get('name', ''))[:120], 'meta': str(it.get('meta', ''))[:40]})
-        b = json.dumps({'added': hist_put(hid, new, now) if new else 0}).encode()
-        self.send_response(200)
-        self.cors()
-        self.send_header('Content-Type', 'application/json')
-        self.send_header('Content-Length', str(len(b)))
-        self.end_headers()
-        self.wfile.write(b)
-
-    # Ảnh công khai, không cần khoá. Cache-Control = thời gian còn sống, nên CDN (cả Cloudflare đứng trước tunnel)
-    # giữ bản sao không quá hạn 7 ngày.
-    def img(self, body=True):
-        m = IMGNAME.fullmatch(urllib.parse.urlsplit(self.path).path)
-        p = m and os.path.join(IMG, m[1])
-        try:
-            left = TTL - (time.time() - os.stat(p).st_mtime) if p else -1
-        except FileNotFoundError:
-            left = -1
-        if left <= 0:
-            if p and os.path.exists(p):
-                try:
-                    os.unlink(p)
-                except FileNotFoundError:
-                    pass
-            return self.send_error(404)
-        with open(p, 'rb') as f:
-            data = f.read()
-        self.send_response(200)
-        self.cors()
-        self.send_header('Content-Type', 'image/jpeg')
-        self.send_header('Content-Length', str(len(data)))
-        self.send_header('Cache-Control', f'public, max-age={int(left)}, immutable')
-        self.end_headers()
-        if body:
-            self.wfile.write(data)
-
-    def do_HEAD(self):
-        return self.img(False) if self.path.startswith('/i/') else self.send_error(405)
-
     def do_GET(self):
-        if self.path.startswith('/i/'):
-            return self.img()
-        if self.path.startswith('/hist?'):
-            hid = (urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query).get('id') or [''])[0]
-            if not HID.fullmatch(hid):
-                return self.text(400, 'Mã không hợp lệ')
-            b = json.dumps(hist_load(hid, time.time()), ensure_ascii=False).encode()
-            self.send_response(200)
-            self.cors()
-            self.send_header('Content-Type', 'application/json; charset=utf-8')
-            self.send_header('Cache-Control', 'no-store')
-            self.send_header('Content-Length', str(len(b)))
-            self.end_headers()
-            return self.wfile.write(b)
         if not hmac.compare_digest(self.headers.get('X-Key', ''), KEY):
             return self.send_error(403)
         q = urllib.parse.parse_qs(urllib.parse.urlsplit(self.path).query)
