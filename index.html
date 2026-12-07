@@ -821,14 +821,30 @@ async function mapsGrab(){
   const bigImg=el('img','max-width:96vw;max-height:96vh;object-fit:contain');
   box.id='gpvbox'; big.id='gpvbig'; msg.setAttribute('role','status');
   big.append(bigImg); big.onclick=()=>{ big.style.display='none'; bigImg.removeAttribute('src'); };
-  bar.append(stop,cp); box.append(msg,bar,thumbs); document.body.append(box,big);
+  // Cửa sổ nổi (Document Picture-in-Picture, Chrome/Edge 116+): luôn nằm trên cùng, chuyển tab/ứng dụng vẫn còn.
+  // Chỉ mở được trong một cú bấm của người dùng nên là nút riêng; đóng cửa sổ nổi thì bảng về lại trang Maps.
+  const pin=el('button',BTN,'Nổi lên'), BOX=box.style.cssText, pipOf=()=>box.ownerDocument!==document && box.ownerDocument.defaultView;
+  pin.title='Tách bảng thành cửa sổ nổi trên mọi tab, ứng dụng'; pin.hidden=!window.documentPictureInPicture;
+  let closed=false;
+  pin.onclick=async()=>{
+    if(pipOf()) return pipOf().close();
+    try{
+      const w=await documentPictureInPicture.requestWindow({width:420,height:680});
+      w.document.title='Ảnh địa điểm'; w.document.body.style.margin='0';
+      box.style.cssText=BOX+';inset:0;width:auto;border:0;border-radius:0;box-shadow:none';
+      w.document.body.append(box,big); pin.textContent='Về trang Maps';
+      w.addEventListener('pagehide',()=>{ if(closed) return; box.style.cssText=BOX; document.body.append(box,big); pin.textContent='Nổi lên'; });
+    }catch(e){ msg.textContent='Không mở được cửa sổ nổi: '+e.message; }
+  };
+  bar.append(stop,cp,pin); box.append(msg,bar,thumbs); document.body.append(box,big);
   let halt=false; stop.onclick=()=>{ halt=true; stop.textContent='Đang dừng…'; };
-  const finish=()=>{ window.__gpv=false; stop.textContent='Đóng'; stop.onclick=()=>{ box.remove(); big.remove(); }; };
+  const finish=()=>{ window.__gpv=false; stop.textContent='Đóng'; stop.onclick=()=>{ closed=true; const p=pipOf(); if(p) p.close(); box.remove(); big.remove(); }; };
   const seen=new Set(), full=id=>'https://lh3.googleusercontent.com/'+id+'=s0';
   const copyTo=(b,text,label,okText)=>{
-    const done=ok=>{ b.textContent=ok ? okText : '✗'; setTimeout(()=>b.textContent=label,1200); };
-    navigator.clipboard.writeText(text).then(()=>done(true),()=>{
-      const ta=el('textarea'); ta.value=text; box.append(ta); ta.select(); done(document.execCommand('copy')); ta.remove();
+    // bảng có thể đang ở cửa sổ nổi: phải dùng clipboard của chính cửa sổ đang được bấm, không thì báo "chưa focus"
+    const d=box.ownerDocument, done=ok=>{ b.textContent=ok ? okText : '✗'; setTimeout(()=>b.textContent=label,1200); };
+    d.defaultView.navigator.clipboard.writeText(text).then(()=>done(true),()=>{
+      const ta=d.createElement('textarea'); ta.value=text; box.append(ta); ta.select(); done(d.execCommand('copy')); ta.remove();
     });
   };
   cp.onclick=()=>copyTo(cp,[...seen].map(full).join('\n'),'Copy tất cả link','Đã copy '+seen.size+' link');
