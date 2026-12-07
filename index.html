@@ -315,11 +315,10 @@
 </div>
 
 <div class="panel" style="margin:16px 0">
-  <h2 class="ttl">Lấy ảnh mọi mục của một địa điểm</h2>
+  <h2 class="ttl">Lấy ảnh của một địa điểm</h2>
   <p class="lead">Kéo nút <a id="mapsbm" class="bm" href="#">⬇ Lấy ảnh địa điểm</a> lên thanh dấu trang (làm một lần).
     Sau đó mở địa điểm trên Google Maps rồi bấm nút đó. Cần đăng nhập Google trên Maps, không thì chỉ được
-    khoảng 10 ảnh. Ảnh hiện dần ngay trên trang Maps, copy link ở đó luôn. Mọi thứ chạy trong trình duyệt của bạn.</p>
-  <div class="bar" id="pcats" hidden></div>
+    khoảng 10 ảnh. Ảnh (mục Tất cả) hiện dần ngay trên trang Maps: mỗi ảnh có nút Copy link, bấm ảnh xem lớn tại chỗ. Mọi thứ chạy trong trình duyệt của bạn.</p>
 </div>
 
 <div class="grid sm" id="grid" hidden></div>
@@ -799,49 +798,49 @@ document.getElementById('clr').onclick=()=>{
 };
 sz.onchange=()=>{ if(!grid.hidden) render(); };
 
-/* ---------- ảnh mọi mục của một địa điểm: bookmarklet chạy trên google.com/maps ---------- */
+/* ---------- ảnh của một địa điểm: bookmarklet chạy trên google.com/maps ---------- */
 // Trang web không đọc được trang khác -> hàm này được nhét vào dấu trang và chạy NGAY TRÊN Google Maps,
 // bằng phiên đăng nhập sẵn có. Phải tự đứng được (không gọi gì bên ngoài) và không gán innerHTML (Maps chặn).
-// Kết quả đi theo #anh=… của link mở trang này: phần sau # không gửi lên máy chủ nào.
-async function mapsGrab(site){
+// Kết quả hiện trong bảng nổi ngay trên trang Maps đang mở, không mở trang nào khác.
+async function mapsGrab(){
   const wait=ms=>new Promise(r=>setTimeout(r,ms)), $$=s=>[...document.querySelectorAll(s)];
   const GRID='a[data-photo-index]';
   if(!/^(www\.|maps\.)?google\./.test(location.hostname)) return alert('Mở địa điểm trên Google Maps rồi mới bấm nút này.');
   if(window.__gpv) return;
-  const max=+prompt('Lấy tối đa bao nhiêu ảnh mỗi mục?','500');
+  const max=+prompt('Lấy tối đa bao nhiêu ảnh?','500');
   if(!(max>0)) return;
   window.__gpv=true;
-  document.getElementById('gpvbox')?.remove();
-  // Bảng kết quả nằm ngay trên Maps: ảnh hiện dần trong lúc lấy, không phải rời trang.
+  document.getElementById('gpvbox')?.remove(); document.getElementById('gpvbig')?.remove();
   const el=(t,css,txt)=>{ const e=document.createElement(t); if(css) e.style.cssText=css; if(txt!=null) e.textContent=txt; return e; };
-  const BTN='padding:4px 10px;border:1px solid #0f6e72;border-radius:6px;background:#fff;color:#0f6e72;cursor:pointer;font:13px sans-serif', ON=';background:#0f6e72;color:#fff';
-  const box=el('div','position:fixed;right:16px;top:16px;bottom:16px;width:380px;z-index:2147483647;background:#fff;color:#111;border:2px solid #0f6e72;border-radius:10px;padding:12px;font:14px sans-serif;display:flex;flex-direction:column;gap:8px;box-shadow:0 4px 16px rgba(0,0,0,.25)');
-  box.id='gpvbox';
-  const msg=el('div'), stop=el('button',BTN,'Dừng'), cp=el('button',BTN+ON,'Copy link đang xem'), viewer=el('a','font:13px sans-serif;color:#0f6e72','Mở trang xem ảnh');
-  msg.setAttribute('role','status'); viewer.target='_blank'; viewer.hidden=true;
-  const bar=el('div','display:flex;gap:6px;flex-wrap:wrap;align-items:center'), chips=el('div','display:flex;gap:6px;flex-wrap:wrap');
-  const thumbs=el('div','flex:1;overflow:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;align-content:start');
-  bar.append(stop,cp,viewer); box.append(msg,bar,chips,thumbs); document.body.append(box);
+  const BTN='padding:4px 10px;border:1px solid #0f6e72;border-radius:6px;background:#fff;color:#0f6e72;cursor:pointer;font:13px sans-serif';
+  const box=el('div','position:fixed;right:16px;top:16px;bottom:16px;width:380px;z-index:2147483646;background:#fff;color:#111;border:2px solid #0f6e72;border-radius:10px;padding:12px;font:14px sans-serif;display:flex;flex-direction:column;gap:8px;box-shadow:0 4px 16px rgba(0,0,0,.25)');
+  const msg=el('div'), stop=el('button',BTN,'Dừng'), cp=el('button',BTN+';background:#0f6e72;color:#fff','Copy tất cả link');
+  const bar=el('div','display:flex;gap:6px'), thumbs=el('div','flex:1;overflow:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;align-content:start');
+  // Xem lớn ngay trên trang: phủ kín màn, bấm đâu cũng đóng.
+  const big=el('div','position:fixed;inset:0;z-index:2147483647;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;cursor:zoom-out');
+  const bigImg=el('img','max-width:96vw;max-height:96vh;object-fit:contain');
+  box.id='gpvbox'; big.id='gpvbig'; msg.setAttribute('role','status');
+  big.append(bigImg); big.onclick=()=>{ big.style.display='none'; bigImg.removeAttribute('src'); };
+  bar.append(stop,cp); box.append(msg,bar,thumbs); document.body.append(box,big);
   let halt=false; stop.onclick=()=>{ halt=true; stop.textContent='Đang dừng…'; };
-  const finish=()=>{ window.__gpv=false; stop.textContent='Đóng'; stop.onclick=()=>box.remove(); };
-  const ids=new Set(), cats=[], miss=[]; let view=null;   // view null = gộp mọi mục, còn lại = một phần tử của cats
-  const full=id=>'https://lh3.googleusercontent.com/'+id+'=s0', list=()=>view ? view[1] : [...ids];
+  const finish=()=>{ window.__gpv=false; stop.textContent='Đóng'; stop.onclick=()=>{ box.remove(); big.remove(); }; };
+  const seen=new Set(), full=id=>'https://lh3.googleusercontent.com/'+id+'=s0';
+  const copyTo=(b,text,label,okText)=>{
+    const done=ok=>{ b.textContent=ok ? okText : '✗'; setTimeout(()=>b.textContent=label,1200); };
+    navigator.clipboard.writeText(text).then(()=>done(true),()=>{
+      const ta=el('textarea'); ta.value=text; box.append(ta); ta.select(); done(document.execCommand('copy')); ta.remove();
+    });
+  };
+  cp.onclick=()=>copyTo(cp,[...seen].map(full).join('\n'),'Copy tất cả link','Đã copy '+seen.size+' link');
   const thumb=id=>{
-    const a=el('a','display:block;aspect-ratio:1;background:#eee center/cover;border-radius:4px');
-    a.href=full(id); a.target='_blank'; a.rel='noreferrer'; a.title='Mở ảnh gốc';
-    a.style.backgroundImage='url("https://lh3.googleusercontent.com/'+id+'=w240-h240-k-no")';
-    return a;
+    const w=el('div','position:relative;aspect-ratio:1;border-radius:4px;background:#eee center/cover;cursor:zoom-in');
+    w.style.backgroundImage='url("https://lh3.googleusercontent.com/'+id+'=w240-h240-k-no")'; w.title='Xem lớn';
+    w.onclick=()=>{ bigImg.src='https://lh3.googleusercontent.com/'+id+'=s2048'; big.style.display='flex'; };
+    const c=el('button','position:absolute;top:4px;right:4px;padding:2px 7px;border:0;border-radius:4px;background:rgba(0,0,0,.65);color:#fff;cursor:pointer;font:12px sans-serif','Copy');
+    c.title='Copy link ảnh gốc'; c.onclick=e=>{ e.stopPropagation(); copyTo(c,full(id),'Copy','✓'); };
+    w.append(c); return w;
   };
-  const drawChips=()=>chips.replaceChildren(...[[null,'Gộp mọi mục',ids.size],...cats.map(c=>[c,c[0],c[1].length])].map(([c,n,k])=>{
-    const b=el('button',BTN+(c===view?ON:''),n+' ('+k+')');
-    b.onclick=()=>{ view=c; drawChips(); thumbs.replaceChildren(...list().map(thumb)); };
-    return b;
-  }));
-  cp.onclick=()=>{
-    const l=list(), t=l.map(full).join('\n'), done=ok=>{ cp.textContent=ok ? 'Đã copy '+l.length+' link' : 'Copy không được'; setTimeout(()=>cp.textContent='Copy link đang xem',1200); };
-    navigator.clipboard.writeText(t).then(()=>done(true),()=>{ const ta=el('textarea'); ta.value=t; box.append(ta); ta.select(); done(document.execCommand('copy')); ta.remove(); });
-  };
-  // Chờ theo điều kiện thay vì chờ cứng: Maps nạp thêm 20 ảnh sau ~300ms, chờ cứng 700ms mỗi lượt là phí.
+  // Chờ theo điều kiện thay vì chờ cứng: Maps nạp thêm 20 ảnh sau ~300ms.
   const until=async(f,ms)=>{ for(const t=Date.now();Date.now()-t<ms;await wait(80)) if(f()) return true; return !!f(); };
   const idOf=e=>e && (e.innerHTML.match(/https:\/\/lh\d\.googleusercontent\.com\/([^=&"\\)]+)/)||[])[1];
   const end=()=>{ const a=$$(GRID); return a.length ? a[a.length-1].dataset.photoIndex+'/'+a.length : ''; };
@@ -853,77 +852,37 @@ async function mapsGrab(site){
       hero.click();
       if(!await until(()=>$$(GRID).length,15000)) throw new Error('Không thấy lưới ảnh.');
     }
-    const tabs=$$('button[role=tab][data-carousel-index]');
-    const names=tabs.length ? tabs.map(t=>t.getAttribute('aria-label')) : ['Tất cả'];
-    for(let i=0;i<names.length && !halt;i++){
-      if(/^videos?$/i.test(names[i])) continue;
-      const tab=tabs[i], on=()=>!tab || tab.getAttribute('aria-selected')==='true', first=idOf($$(GRID)[0]), was=on();
-      // Google thỉnh thoảng lờ cú bấm -> chỉ đọc khi mục đã thật sự được chọn, không thì gắn nhầm tên.
-      for(let k=0;k<5 && !on();k++){ tab.click(); await until(on,2500); }
-      if(!on()){ miss.push(names[i]); continue; }
-      // lưới của mục cũ còn nán lại một nhịp, rồi trống một nhịp -> chờ có ảnh đầu MỚI
-      if(!was) await until(()=>{ const f=idOf($$(GRID)[0]); return f && f!==first; },4000);
-      const cat=[names[i],[]], seen=new Set(); cats.push(cat);
-      let stale=0;
-      while(!halt && seen.size<max && stale<2){
-        const a=$$(GRID), before=seen.size;
-        for(const e of a){
-          if(seen.size>=max) break;
-          if(/\d:\d\d/.test(e.textContent)) continue;   // ô video có nhãn thời lượng
-          const id=idOf(e);
-          if(!id || seen.has(id)) continue;
-          seen.add(id); cat[1].push(id);
-          const fresh=!ids.has(id); ids.add(id);
-          if(view===cat || (!view && fresh)) thumbs.append(thumb(id));
-        }
-        drawChips();
-        msg.textContent='Mục '+names[i]+' ('+(i+1)+'/'+names.length+'): '+seen.size+' ảnh';
-        if(!a.length) break;
-        const e0=end(); a[a.length-1].scrollIntoView();
-        // ô mới thêm chưa có link ngay -> chỉ coi là hết khi lưới không lớn thêm VÀ không đọc thêm được ảnh nào
-        stale = await until(()=>end()!==e0,2000) || seen.size>before ? 0 : stale+1;
-      }
-      if(!on()){ miss.push(names[i]); cats.splice(cats.indexOf(cat),1); drawChips(); }
+    // Chỉ đọc mục đầu ("Tất cả") cho nhanh: các mục khác phần lớn là ảnh trùng.
+    const tab=document.querySelector('button[role=tab][data-carousel-index]'), on=()=>!tab || tab.getAttribute('aria-selected')==='true';
+    if(!on()){
+      const first=idOf($$(GRID)[0]);
+      for(let k=0;k<5 && !on();k++){ tab.click(); await until(on,2500); }   // Google thỉnh thoảng lờ cú bấm
+      if(!on()) throw new Error('Không mở được mục Tất cả, bấm lại thử.');
+      await until(()=>{ const f=idOf($$(GRID)[0]); return f && f!==first; },4000);   // lưới mục cũ còn nán một nhịp
     }
-    if(!ids.size) throw new Error('Không lấy được ảnh nào.');
-    const ix=new Map([...ids].map((id,k)=>[id,k]));
-    viewer.href=site+'#anh='+encodeURIComponent(JSON.stringify({ids:[...ids],cats:cats.map(([n,l])=>[n,l.map(id=>ix.get(id))])}));
-    viewer.hidden=false;
-    msg.textContent=(halt ? 'Đã dừng: ' : 'Xong: ')+ids.size+' ảnh. Bấm một mục để xem riêng.'
-      +(miss.length ? ' Không mở được mục: '+miss.join(', ')+'.' : '')
-      +(!tabs.length ? ' Không thấy các mục — đăng nhập Google rồi thử lại để lấy đủ.' : '');
+    let stale=0;
+    while(!halt && seen.size<max && stale<2){
+      const a=$$(GRID), before=seen.size;
+      for(const e of a){
+        if(seen.size>=max) break;
+        if(/\d:\d\d/.test(e.textContent)) continue;   // ô video có nhãn thời lượng
+        const id=idOf(e);
+        if(id && !seen.has(id)){ seen.add(id); thumbs.append(thumb(id)); }
+      }
+      msg.textContent='Đang lấy: '+seen.size+' ảnh';
+      if(!a.length) break;
+      const e0=end(); a[a.length-1].scrollIntoView();
+      // ô mới thêm chưa có link ngay -> chỉ coi là hết khi lưới không lớn thêm VÀ không đọc thêm được ảnh nào
+      stale = await until(()=>end()!==e0,2000) || seen.size>before ? 0 : stale+1;
+    }
+    if(!seen.size) throw new Error('Không lấy được ảnh nào.');
+    msg.textContent=(halt ? 'Đã dừng: ' : 'Xong: ')+seen.size+' ảnh. Bấm ảnh để xem lớn, nút Copy trên ảnh để copy link gốc.'
+      +(!tab ? ' Không thấy mục ảnh — đăng nhập Google rồi thử lại để lấy đủ.' : '');
   }catch(e){ msg.textContent='Lỗi: '+e.message; }
   finish();
 }
-mapsbm.href='javascript:'+encodeURIComponent('void('+mapsGrab+')('+JSON.stringify(location.origin+location.pathname)+')');
+mapsbm.href='javascript:'+encodeURIComponent('void('+mapsGrab+')()');
 mapsbm.onclick=e=>{ e.preventDefault(); alert('Kéo nút này lên thanh dấu trang, rồi bấm nó khi đang mở một địa điểm trên Google Maps.'); };
-
-// #anh=… ai cũng bịa được nên kiểm từng id trước khi ghép link; tên mục chỉ đưa vào textContent.
-function unpack(hash){
-  try{
-    const d=JSON.parse(decodeURIComponent(hash.slice(5)));
-    const url=d.ids.map(id=>/^[\w\-\/]+$/.test(id) ? 'https://lh3.googleusercontent.com/'+id+'=s0' : null);
-    return d.cats.map(([n,ix])=>[String(n), ix.map(i=>url[i]).filter(Boolean)]);
-  }catch(e){ return []; }
-}
-function showPlace(){
-  if(!location.hash.startsWith('#anh=')) return;
-  const cats=unpack(location.hash), all=[...new Set(cats.flatMap(c=>c[1]))];
-  if(!all.length) return;
-  const show=urls=>{ ta.value=urls.join('\n'); render(); };
-  pcats.replaceChildren(...[['Gộp mọi mục',all],...cats].map(([name,urls])=>{
-    const b=document.createElement('button'); b.textContent=name+' ('+urls.length+')';
-    b.title='Hiện ảnh mục này'; b.onclick=()=>show(urls);
-    const c=document.createElement('button'); c.textContent='⧉'; c.title='Copy tất cả link mục '+name;
-    c.setAttribute('aria-label',c.title);
-    c.onclick=()=>copy(urls.join('\n')).then(ok=>{ c.textContent=ok?'✓':'✗'; setTimeout(()=>c.textContent='⧉',900); });
-    const w=document.createElement('span'); w.append(b,c); return w;
-  }));
-  pcats.hidden=false;
-  show(all);
-}
-addEventListener('hashchange',showPlace);
-showPlace();
 
 /* ---------- tải ảnh ---------- */
 // Kéo bản gốc (lh3 =s0, Street View w=SV_MAX_W) về thành blob rồi lưu: a[download] bị bỏ qua với link khác origin.
@@ -1205,8 +1164,6 @@ fbbm.href='javascript:'+encodeURIComponent('('+fbGrab+')(document.documentElemen
 fbbm.onclick=e=>{ e.preventDefault(); alert('Kéo nút này lên thanh dấu trang, rồi bấm nó khi đang mở video trên facebook.com.'); };
 
 /* ---------- self-check ---------- */
-console.assert(JSON.stringify(unpack('#anh='+encodeURIComponent('{"ids":["p/AF1","x\\"y"],"cats":[["A",[0,1]]]}')))
-  === '[["A",["https://lh3.googleusercontent.com/p/AF1=s0"]]]', 'unpack');
 (function(){
   const id='gps-cs-s/ABC123';
   const cases=[

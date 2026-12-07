@@ -154,8 +154,8 @@ Cuối `index.html` có khối `console.assert` chạy mỗi lần mở trang: t
 gộp trùng, tách toạ độ (kể cả bẫy `@` vs `!3d`), và điều kiện xin token mới.
 Mở DevTools Console — im lặng là đạt.
 
-## Lấy ảnh mọi mục của một địa điểm
+## Lấy ảnh của một địa điểm
 
 Kéo nút **⬇ Lấy ảnh địa điểm** trên trang lên thanh dấu trang, mở địa điểm trên Google Maps rồi bấm nút.
-Ảnh hiện dần trong bảng nổi ngay trên trang Maps: chọn từng mục, copy link, bấm ảnh mở bản gốc; **Mở trang xem ảnh** (tab mới) chỉ là đường phụ. Cần đăng nhập Google trên Maps, không thì chỉ được khoảng 10 ảnh và không có mục.
+Chỉ đọc mục **Tất cả** (các mục khác phần lớn trùng ảnh) cho nhanh. Ảnh hiện dần trong bảng nổi ngay trên trang Maps: mỗi ảnh có nút Copy link gốc (`=s0`), bấm ảnh xem lớn tại chỗ, **Copy tất cả link** chép cả danh sách. Không mở trang nào khác. Cần đăng nhập Google trên Maps, không thì chỉ được khoảng 10 ảnh.
 Video bị bỏ qua. Google đổi giao diện thì phải sửa `mapsGrab` trong `index.html`.
