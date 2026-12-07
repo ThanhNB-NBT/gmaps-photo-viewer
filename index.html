@@ -1165,6 +1165,14 @@ function fbGrab(h,href,go){
   if(!u) for(const k of ['browser_native_hd_url','browser_native_sd_url','playable_url_quality_hd','playable_url']){
     const m=h.match(new RegExp('"'+k+'":"([^"]+)"')); if(m){ u=J(m[1]); break; } }
   if(!go) return u;
+  // FB là trang một lần nạp: bấm sang video/reel khác thì HTML vẫn của video trước -> không khớp id, link dự phòng là
+  // video KHÁC. Tải lại trang một lần (lần nạp thật mới có link; fetch lại HTML thì FB không trả link — đã thử).
+  // Đã tải lại mà vẫn không khớp thì mới dùng link dự phòng, khỏi tải lại mãi.
+  if(id && !hit && sessionStorage.fbgrabReload!==href){
+    sessionStorage.fbgrabReload=href;
+    alert('Facebook chưa nạp link của video này. Trang sẽ tải lại: đợi video hiện ra rồi bấm nút thêm lần nữa.');
+    return location.reload();
+  }
   if(!u) return alert('Không thấy link video. Bấm phát video, đợi vài giây rồi bấm lại.');
   const t=document.body.appendChild(document.createElement('div'));
   t.style.cssText='position:fixed;z-index:2147483647;top:12px;left:50%;transform:translateX(-50%);'
