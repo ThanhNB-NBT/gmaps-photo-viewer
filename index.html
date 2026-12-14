@@ -1151,12 +1151,21 @@ function fbGrab(h,href,go){
   const J=s=>JSON.parse('"'+s+'"');
   // Trang reel nạp sẵn cả loạt reel kế tiếp, mỗi cái một link. "id" ĐẦU TIÊN sau mỗi link là id của
   // chính video đó (id reel kế tiếp cũng nằm quanh đó, nên chỉ "có chứa id" là chọn nhầm) — đã đối chiếu trên reel thật.
-  const hit=id && [...h.matchAll(/"browser_native_hd_url":"([^"]+)"/g)]
+  let hit=id && [...h.matchAll(/"browser_native_hd_url":"([^"]+)"/g)]
     .find(m=>(h.slice(m.index).match(/"id":"(\d+)"/)||[])[1]===id);
   let u=hit ? J(hit[1]) : undefined;
   if(!u) for(const k of ['browser_native_hd_url','browser_native_sd_url','playable_url_quality_hd','playable_url']){
     const m=h.match(new RegExp('"'+k+'":"([^"]+)"')); if(m){ u=J(m[1]); break; } }
   if(!go) return u;
+  // Đang đăng nhập thì FB nạp video bằng API, HTML không có link (12/2026: bấm nút chỉ ra "chưa nạp link").
+  // Trình phát giữ sẵn mp4 liền tiếng ở props React: implementations[].data.hdSrc/sdSrc (bản Progressive) của
+  // chính <video> đang xem -> đúng video kể cả sau khi lướt reel, khỏi tải lại trang.
+  const vs=[...document.querySelectorAll('video')].filter(v=>{ const r=v.getBoundingClientRect(); return r.width && r.bottom>0 && r.top<innerHeight; });
+  const cur=vs.find(v=>!v.paused)||vs[0];
+  for(let f=cur && cur[Object.keys(cur).find(k=>k.startsWith('__reactFiber'))],d=0; f && d<40; f=f.return,d++){
+    const p=(((f.memoizedProps||{}).implementations||[]).find(x=>x && x.data && (x.data.hdSrc||x.data.sdSrc))||{}).data;
+    if(p){ u=p.hdSrc||p.sdSrc; hit=1; break; }
+  }
   // FB là trang một lần nạp: bấm sang video/reel khác thì HTML vẫn của video trước -> không khớp id, link dự phòng là
   // video KHÁC. Tải lại trang một lần (lần nạp thật mới có link; fetch lại HTML thì FB không trả link — đã thử).
   // Đã tải lại mà vẫn không khớp thì mới dùng link dự phòng, khỏi tải lại mãi.
@@ -1170,7 +1179,7 @@ function fbGrab(h,href,go){
   t.style.cssText='position:fixed;z-index:2147483647;top:12px;left:50%;transform:translateX(-50%);'
     +'background:#111;color:#fff;padding:8px 14px;border-radius:8px;font:14px sans-serif';
   t.textContent='Đang tải video…';
-  fetch(u).then(r=>r.blob()).then(b=>{
+  fetch(u).then(r=>{ if(!r.ok) throw r.status; return r.blob(); }).then(b=>{  // lỗi (500…) thì đừng lưu trang lỗi thành .mp4
     const a=document.createElement('a'); a.href=URL.createObjectURL(b);
     a.download='facebook_'+(id||Date.now())+'.mp4'; a.click(); t.remove();
   }).catch(()=>{ t.remove(); location.assign(u); });
