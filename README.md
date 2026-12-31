@@ -24,7 +24,8 @@ Click ảnh Street View mở trang xem 360 trên Google Maps. Link rút gọn `m
 
 Dán xong là tự chuẩn hoá và hiển thị ngay (hoặc nhấn **Enter** sau khi gõ tay):
 
-- Mọi link được cắt hậu tố kích thước và gắn `=s0` (ảnh gốc).
+- Mọi link được cắt hậu tố kích thước và gắn `=s0` (ảnh gốc). Link Maps đang mở video (`!1e5`) thì gắn `=dv` (mp4 gốc,
+  nét nhất); link lh3 trần không cho biết là ảnh hay video nên coi là ảnh — dán vào tab Video để lấy link video.
 - Dán link mới tự xuống dòng, không đè lên link cũ.
 - Link trùng bị gộp và **có báo số lượng** đã gộp — ba dạng trên cùng trỏ một ảnh thì chỉ ra một ô.
 - Click ảnh mở bản `=s0`, click dòng link để copy.
@@ -95,7 +96,7 @@ Dán link lấy từ nút **Chia sẻ → Sao chép liên kết** vào ô *Tải
 
 - **Video Google Maps**: dán link Maps đang mở video (hoặc link lh3 của nó) vào cùng ô *Tải từ link*.
   Thêm `=dv` vào id lh3 thì Google chuyển sang file **mp4 gốc**. Luôn tải thẳng từ Google, không qua
-  Worker (qua Cloudflare thì mạng nhà ở VN phải bật VPN mới tải nổi); đổi lại tên file do Google đặt, ô *Tên file* không áp dụng. Link của ảnh thì báo "là ảnh, không phải video".
+  Worker (qua Cloudflare thì mạng nhà ở VN phải bật VPN mới tải nổi); đổi lại tên file do Google đặt, ô *Tên file* không áp dụng. Tải được thì hiện luôn link `=dv` để copy. Link của ảnh, hoặc Google tạm giới hạn vì tải dồn (429), thì báo không tải được.
   (`=m18` cũng ra mp4 nhưng chỉ 360p, link khoá theo IP.)
 
 Ô **Tên file** dưới ô link: điền thì file tải về mang tên đó (có dấu tiếng Việt được, tự thêm `.mp4`, ký tự
@@ -158,4 +159,4 @@ Mở DevTools Console — im lặng là đạt.
 
 Kéo nút **⬇ Lấy ảnh địa điểm** trên trang lên thanh dấu trang, mở địa điểm trên Google Maps rồi bấm nút.
 Chỉ đọc mục **Tất cả** (các mục khác phần lớn trùng ảnh) cho nhanh. Ảnh hiện dần trong bảng nổi ngay trên trang Maps: mỗi ảnh có nút Copy link gốc (`=s0`), bấm ảnh xem lớn tại chỗ, **Copy tất cả link** chép cả danh sách. Không mở trang nào khác. Cần đăng nhập Google trên Maps, không thì chỉ được khoảng 10 ảnh.
-Video bị bỏ qua. Google đổi giao diện thì phải sửa `mapsGrab` trong `index.html`.
+Video cũng được lấy (ô có nhãn ▶, thời lượng và tháng/năm đăng — quét xong ảnh, bookmarklet tự mở từng video để đọc vì Maps chỉ hiện ở đó): link đuôi `=dv` là file mp4 gốc, nét nhất, mở link là tải về. Google đổi giao diện thì phải sửa `mapsGrab` trong `index.html`.

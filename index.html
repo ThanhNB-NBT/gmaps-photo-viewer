@@ -318,7 +318,7 @@
   <h2 class="ttl">Lấy ảnh của một địa điểm</h2>
   <p class="lead">Kéo nút <a id="mapsbm" class="bm" href="#">⬇ Lấy ảnh địa điểm</a> lên thanh dấu trang (làm một lần).
     Sau đó mở địa điểm trên Google Maps rồi bấm nút đó. Cần đăng nhập Google trên Maps, không thì chỉ được
-    khoảng 10 ảnh. Ảnh (mục Tất cả) hiện dần ngay trên trang Maps: mỗi ảnh có nút Copy link, bấm ảnh xem lớn tại chỗ. Mọi thứ chạy trong trình duyệt của bạn.</p>
+    khoảng 10 ảnh. Ảnh và video (mục Tất cả; video có thời lượng, tháng đăng và link nét nhất) hiện dần ngay trên trang Maps: mỗi ảnh có nút Copy link, bấm ảnh xem lớn tại chỗ. Mọi thứ chạy trong trình duyệt của bạn.</p>
 </div>
 
 <div class="grid sm" id="grid" hidden></div>
@@ -401,6 +401,7 @@
   <h4>Còn làm được</h4>
   <ul>
     <li>Gộp link trùng và báo đã gộp bao nhiêu.</li>
+    <li>Link Maps đang mở <b>video</b>: tự đổi sang link video gốc nét nhất (đuôi <code>=dv</code>), mở link là tải về.</li>
     <li>Rê chuột lên một dòng link thì ô ảnh tương ứng sáng lên, và ngược lại.</li>
     <li>Copy một link: nút copy cạnh số thứ tự trong ô nhập, hoặc dòng link dưới ảnh; <b>Copy tất cả</b> chép cả danh sách; nút × xoá từng link.</li>
     <li>Tải ảnh gốc về máy: nút ↓ dưới từng ảnh, hoặc <b>Tải tất cả</b>. Điền ô <b>Tên file ảnh</b> thì file mang tên đó,
@@ -529,13 +530,19 @@ function sv(pano,yaw,pitch,fov,cb){
           key: pano+'|'+Math.round(yaw)%360+'|'+Math.round(pitch)};
 }
 
-// Trả về mảng link đã chuẩn hoá (lh3 về =s0, Street View về dạng sv()), giữ thứ tự dán,
+// Video và ảnh Maps dùng chung kiểu id lh3. Nhận ra video nhờ "!1e5" trong link Maps (ảnh là !1e2) hoặc đuôi =dv có sẵn.
+// =dv là file mp4 gốc, nét nhất: đo 12/2026 luôn bằng bản cao nhất Google có; =m37 (1080p) thì 404 khi gốc chỉ 720p.
+const isVid = u => u.endsWith('=dv');
+
+// Trả về mảng link đã chuẩn hoá (lh3 về =s0, video về =dv, Street View về dạng sv()), giữ thứ tự dán,
 // kèm .dups = số link trùng đã gộp.
 function extract(text){
-  const s=normalize(text), hits=[], spans=[];
+  const s=normalize(text), hits=[], spans=[], vids=new Set();
   for(const m of s.matchAll(RE)){
-    const url = m[0].split('=')[0].replace(/[.,;)]+$/,'') + '=s0';
-    hits.push({i:m.index, url, key:url});
+    const url = m[0].split('=')[0].replace(/[.,;)]+$/,'');
+    const data = s.lastIndexOf('/data=', m.index);
+    if(/=dv\b/.test(m[0]) || data>=0 && /^\S*!3m\d+!1e5!\S*$/.test(s.slice(data, m.index))) vids.add(url);
+    hits.push({i:m.index, url, key:url, lh3:true});
   }
   for(const m of s.matchAll(RE_PANO)){
     const cam = k => (m[1].match(new RegExp(',([\\d.]+)'+k)) || [])[1];
@@ -556,7 +563,7 @@ function extract(text){
   const out=[], seen=new Set(); let dup=0;
   for(const h of hits){
     if(seen.has(h.key)){ dup++; continue; }
-    seen.add(h.key); out.push(h.url);
+    seen.add(h.key); out.push(h.lh3 ? h.url+(vids.has(h.url) ? '=dv' : '=s0') : h.url);
   }
   out.dups=dup;
   return out;
@@ -714,7 +721,7 @@ function card(full,i){
   const st=document.createElement('div'); st.className='st load'; st.textContent='đang tải…';
   const img=new Image();
   img.referrerPolicy='no-referrer'; img.loading='lazy'; img.alt='';
-  img.onload=()=>{ st.className='st dim'; st.textContent=img.naturalWidth+'×'+img.naturalHeight; };
+  img.onload=()=>{ st.className='st dim'; st.textContent=isVid(full) ? '▶ video' : img.naturalWidth+'×'+img.naturalHeight; };
   img.onerror=()=>{ st.className='st bad'; st.textContent='không tải được'; img.remove(); };
   img.onclick=()=>window.open(isSV(full) ? panoUrl(full) : full,'_blank','noopener');
   // ponytail: preview dùng bản thu nhỏ; =s0 có thể là 12000x9000 nên chỉ mở khi click.
@@ -723,12 +730,12 @@ function card(full,i){
 
   const l=document.createElement('div'); l.className='u'; l.textContent=full; l.title='Click để copy';
   l.onclick=()=>copy(full).then(ok=>{
-    l.classList.toggle('ok',ok); l.textContent = ok ? (isSV(full) ? 'đã copy link Street View' : 'đã copy link =s0') : 'copy không được';
+    l.classList.toggle('ok',ok); l.textContent = ok ? (isSV(full) ? 'đã copy link Street View' : isVid(full) ? 'đã copy link video =dv' : 'đã copy link =s0') : 'copy không được';
     setTimeout(()=>{ l.classList.remove('ok'); l.textContent=full; },900);
   });
   const foot=document.createElement('div'); foot.className='foot';
   const d=document.createElement('button'); d.className='x dl'; d.textContent='↓';
-  d.title='Tải ảnh gốc về máy'; d.setAttribute('aria-label','Tải ảnh '+(i+1));
+  d.title=isVid(full) ? 'Tải video gốc về máy' : 'Tải ảnh gốc về máy'; d.setAttribute('aria-label',(isVid(full) ? 'Tải video ' : 'Tải ảnh ')+(i+1));
   d.onclick=async()=>{
     d.disabled=true; l.textContent='đang tải…';
     const n=await saveImg(full,i);
@@ -744,8 +751,9 @@ function render(){
   const urls = extract(ta.value);
   ta.value = urls.join('\n') + (urls.length ? '\n' : '');
   ta.scrollTop = 0;   // sau khi format thì xem từ link 1, không phải nhảy xuống đáy
+  const nv = urls.filter(isVid).length;
   count.textContent = urls.length
-    ? urls.length + ' ảnh' + (urls.dups ? ' · đã gộp ' + urls.dups + ' link trùng' : '')
+    ? urls.length-nv + ' ảnh' + (nv ? ' · ' + nv + ' video' : '') + (urls.dups ? ' · đã gộp ' + urls.dups + ' link trùng' : '')
     : '';
   cards = urls.map((u,i)=>card(u,i));
   grid.replaceChildren(...cards);
@@ -807,7 +815,7 @@ async function mapsGrab(){
   const GRID='a[data-photo-index]';
   if(!/^(www\.|maps\.)?google\./.test(location.hostname)) return alert('Mở địa điểm trên Google Maps rồi mới bấm nút này.');
   if(window.__gpv) return;
-  const max=+prompt('Lấy tối đa bao nhiêu ảnh?','500');
+  const max=+prompt('Lấy tối đa bao nhiêu ảnh và video?','500');
   if(!(max>0)) return;
   window.__gpv=true;
   document.getElementById('gpvbox')?.remove(); document.getElementById('gpvbig')?.remove();
@@ -839,7 +847,9 @@ async function mapsGrab(){
   bar.append(stop,cp,pin); box.append(msg,bar,thumbs); document.body.append(box,big);
   let halt=false; stop.onclick=()=>{ halt=true; stop.textContent='Đang dừng…'; };
   const finish=()=>{ window.__gpv=false; stop.textContent='Đóng'; stop.onclick=()=>{ closed=true; const p=pipOf(); if(p) p.close(); box.remove(); big.remove(); }; };
-  const seen=new Set(), full=id=>'https://lh3.googleusercontent.com/'+id+'=s0';
+  // id -> nhãn "▶ 0:26" (phần tử) nếu là video, null nếu là ảnh. Đuôi =dv ra file mp4 gốc (nét nhất), =s0 ra ảnh gốc.
+  const seen=new Map(), full=id=>'https://lh3.googleusercontent.com/'+id+(seen.get(id) ? '=dv' : '=s0');
+  const vids=()=>[...seen.keys()].filter(id=>seen.get(id)), tally=()=>seen.size-vids().length+' ảnh, '+vids().length+' video';
   const copyTo=(b,text,label,okText)=>{
     // bảng có thể đang ở cửa sổ nổi: phải dùng clipboard của chính cửa sổ đang được bấm, không thì báo "chưa focus"
     const d=box.ownerDocument, done=ok=>{ b.textContent=ok ? okText : '✗'; setTimeout(()=>b.textContent=label,1200); };
@@ -847,13 +857,14 @@ async function mapsGrab(){
       const ta=d.createElement('textarea'); ta.value=text; box.append(ta); ta.select(); done(d.execCommand('copy')); ta.remove();
     });
   };
-  cp.onclick=()=>copyTo(cp,[...seen].map(full).join('\n'),'Copy tất cả link','Đã copy '+seen.size+' link');
+  cp.onclick=()=>copyTo(cp,[...seen.keys()].map(full).join('\n'),'Copy tất cả link','Đã copy '+seen.size+' link');
   const thumb=id=>{
     const w=el('div','position:relative;aspect-ratio:1;border-radius:4px;background:#eee center/cover;cursor:zoom-in');
-    w.style.backgroundImage='url("https://lh3.googleusercontent.com/'+id+'=w240-h240-k-no")'; w.title='Xem lớn';
+    w.style.backgroundImage='url("https://lh3.googleusercontent.com/'+id+'=w240-h240-k-no")'; w.title=seen.get(id) ? 'Xem ảnh bìa video' : 'Xem lớn';
     w.onclick=()=>{ bigImg.src='https://lh3.googleusercontent.com/'+id+'=s2048'; big.style.display='flex'; };
     const c=el('button','position:absolute;top:4px;right:4px;padding:2px 7px;border:0;border-radius:4px;background:rgba(0,0,0,.65);color:#fff;cursor:pointer;font:12px sans-serif','Copy');
-    c.title='Copy link ảnh gốc'; c.onclick=e=>{ e.stopPropagation(); copyTo(c,full(id),'Copy','✓'); };
+    if(seen.get(id)) w.append(seen.get(id));
+    c.title=seen.get(id) ? 'Copy link video gốc, nét nhất' : 'Copy link ảnh gốc'; c.onclick=e=>{ e.stopPropagation(); copyTo(c,full(id),'Copy','✓'); };
     w.append(c); return w;
   };
   // Chờ theo điều kiện thay vì chờ cứng: Maps nạp thêm 20 ảnh sau ~300ms.
@@ -881,18 +892,34 @@ async function mapsGrab(){
       const a=$$(GRID), before=seen.size;
       for(const e of a){
         if(seen.size>=max) break;
-        if(/\d:\d\d/.test(e.textContent)) continue;   // ô video có nhãn thời lượng
         const id=idOf(e);
-        if(id && !seen.has(id)){ seen.add(id); thumbs.append(thumb(id)); }
+        if(id && !seen.has(id)){
+          const dur=(e.textContent.match(/\d[\d:]*:\d\d/)||[])[0];   // chỉ ô video có nhãn thời lượng
+          seen.set(id,dur ? el('span','position:absolute;left:4px;right:4px;bottom:4px;padding:1px 4px;border-radius:4px;background:rgba(0,0,0,.65);color:#fff;font:11px sans-serif','▶ '+dur) : null);
+          thumbs.append(thumb(id));
+        }
       }
-      msg.textContent='Đang lấy: '+seen.size+' ảnh';
+      msg.textContent='Đang lấy: '+tally();
       if(!a.length) break;
       const e0=end(); a[a.length-1].scrollIntoView();
       // ô mới thêm chưa có link ngay -> chỉ coi là hết khi lưới không lớn thêm VÀ không đọc thêm được ảnh nào
       stale = await until(()=>end()!==e0,2000) || seen.size>before ? 0 : stale+1;
     }
     if(!seen.size) throw new Error('Không lấy được ảnh nào.');
-    msg.textContent=(halt ? 'Đã dừng: ' : 'Xong: ')+seen.size+' ảnh. Bấm ảnh để xem lớn, nút Copy trên ảnh để copy link gốc.'
+    // Ngày đăng không có trong lưới, chỉ hiện ở thẻ tiêu đề khi mở video ("Video - thg 8 2024", Google chỉ cho tới tháng)
+    // -> mở lần lượt từng video rồi đọc. Không đọc được thì nhãn chỉ có thời lượng.
+    const vs=vids(), dateOf=()=>{ for(const e of $$('h1,h2,span,div')) if(!e.children.length){
+      const m=e.textContent.trim().match(/^Video\s*[-–—·]\s*(.*\d.*)$/); if(m) return m[1]; } };
+    for(let k=0;k<vs.length && !halt;k++){
+      msg.textContent='Đang đọc ngày đăng video '+(k+1)+'/'+vs.length+'…';
+      const tile=$$(GRID).find(e=>idOf(e)===vs[k]); if(!tile) continue;
+      const old=dateOf(); tile.click();
+      if(!await until(()=>decodeURIComponent(location.href).includes(vs[k]),4000)) continue;
+      await until(()=>{ const d=dateOf(); return d && d!==old; },1200);   // hết giờ mà không đổi = hai video cùng tháng
+      const d=dateOf(); if(d) seen.get(vs[k]).textContent+=' · '+d;
+    }
+    if(vs.length) $$(GRID).find(e=>seen.get(idOf(e))===null)?.click();   // về lại một ảnh, khỏi để video chạy tiếp
+    msg.textContent=(halt ? 'Đã dừng: ' : 'Xong: ')+tally()+'. Bấm ảnh để xem lớn, nút Copy để copy link gốc; ô có ▶ là link video nét nhất, mở link là tải về.'
       +(!tab ? ' Không thấy mục ảnh — đăng nhập Google rồi thử lại để lấy đủ.' : '');
   }catch(e){ msg.textContent='Lỗi: '+e.message; }
   finish();
@@ -903,7 +930,17 @@ mapsbm.onclick=e=>{ e.preventDefault(); alert('Kéo nút này lên thanh dấu t
 /* ---------- tải ảnh ---------- */
 // Kéo bản gốc (lh3 =s0, Street View w=SV_MAX_W) về thành blob rồi lưu: a[download] bị bỏ qua với link khác origin.
 // Trả về tên file đã lưu, hoặc null khi máy chủ ảnh không cho đọc (CORS) / lỗi mạng.
+// Video: máy chủ mp4 không cho trang đọc (không CORS) nhưng trả attachment -> mở trong khung ẩn, trình duyệt tự tải, tên do Google đặt.
+// Không mở cùng tab: Google trả trang lỗi (429 khi tải dồn) là mất luôn danh sách đang dán.
+// Hỏi trước bằng redirect:'manual': video thì ra opaqueredirect; ảnh (500) hay bị giới hạn (429) thì fetch ném lỗi -> false.
+async function goDl(u){
+  let r; try{ r=await fetch(u,{redirect:'manual',signal:AbortSignal.timeout(20e3)}); }catch(e){}
+  if(!r || r.type!=='opaqueredirect') return false;
+  const f=document.createElement('iframe'); f.hidden=true; f.src=u; document.body.append(f); setTimeout(()=>f.remove(),60e3);
+  return true;
+}
 async function saveImg(full,i){
+  if(isVid(full))return await goDl(full) ? 'video (xem thanh tải xuống)' : null;
   try{
     const r=await fetch(full,{referrerPolicy:'no-referrer',signal:AbortSignal.timeout(120e3)});
     if(!r.ok) return null;
@@ -923,7 +960,7 @@ document.getElementById('dlall').onclick=async e=>{
     if(await saveImg(urls[i],i)) ok++;
     await new Promise(r=>setTimeout(r,400));   // tải dồn dập thì trình duyệt bỏ bớt file
   }
-  b.textContent='Đã tải '+ok+'/'+urls.length+' ảnh';
+  b.textContent='Đã tải '+ok+'/'+urls.length+' file';
   setTimeout(()=>{ b.textContent='Tải tất cả'; b.disabled=false; },2500);
 };
 
@@ -1091,15 +1128,12 @@ const VIDEO_PROXY='https://gmaps-tiktok.novelnbt.workers.dev';
 // Video người dùng đăng lên Google Maps dùng chung kiểu id lh3 với ảnh. Thêm "=dv" thì lh3 chuyển (302) sang
 // file mp4 GỐC trên drum.usercontent.google.com, tự trả Content-Disposition: attachment -> trình duyệt tải thẳng,
 // không cần Worker. (=m18 cũng ra mp4 nhưng chỉ 360p và link googlevideo khoá theo IP người mở.)
-// Id của ẢNH thì =dv trả 500 (không có ACAO -> fetch ném lỗi), nên hỏi trước bằng redirect:'manual':
-// video thì ra opaqueredirect.
+// Id của ẢNH thì =dv trả 500, goDl() hỏi trước nên không tải nhầm.
 async function gmapsVideo(b){
   say('đang kiểm tra video…','note',dlOut);
-  let r; try{ r=await fetch(b+'=dv',{redirect:'manual'}); }catch(e){}
-  if(!r || r.type!=='opaqueredirect'){ say('Link này là ảnh, không phải video (hoặc Google không trả video cho link này).','bad',dlOut); return; }
-  // Cùng tab vẫn an toàn: phản hồi là attachment nên trình duyệt chỉ tải, không rời trang.
-  const a=document.createElement('a'); a.href=b+'=dv'; a.click();
-  say('Đã chuyển cho trình duyệt tải video gốc — xem tiến độ ở thanh tải xuống.','note',dlOut);
+  if(!await goDl(b+'=dv')){ say('Không tải được: link này là ảnh, hoặc Google đang tạm giới hạn vì tải nhiều (đợi ít phút rồi thử lại).','bad',dlOut); return; }
+  say('Đã chuyển cho trình duyệt tải video gốc — xem tiến độ ở thanh tải xuống. Link nét nhất (bấm để copy):','note',dlOut);
+  dlOut.append(line('Video',b+'=dv'));
 }
 
 async function download(){
@@ -1200,6 +1234,11 @@ fbbm.onclick=e=>{ e.preventDefault(); alert('Kéo nút này lên thanh dấu tra
   cases.forEach((c,i)=>console.assert(extract(c)[0]===want,'case '+i,extract(c)));
   const all=extract(cases.join('\n'));
   console.assert(all.length===1 && all.dups===2,'dedup',all.length,all.dups);
+  const vmap=cases[0].replace('!3m8!6s','!3m8!1e5!3m6!1sCIHM!2e10!3e10!6s'), vwant=base(want)+'=dv';
+  console.assert(extract(vmap)[0]===vwant && extract(vwant)[0]===vwant,'link video ra =dv',extract(vmap));
+  console.assert(extract(vmap.replace('!1e5','!1e2'))[0]===want,'link anh !1e2 van =s0');
+  console.assert(extract(vmap+'\n'+want.replace('ABC','XYZ')).join()===[vwant,want.replace('ABC','XYZ')].join(),'anh dan sau video van =s0');
+  console.assert(extract(want+'\n'+vmap).join()===vwant,'trung id thi uu tien video');
   console.assert(base(want)+'=w800'==='https://lh3.googleusercontent.com/'+id+'=w800','thumb');
   console.assert(thumb(want,'=w800')==='https://lh3.googleusercontent.com/'+id+'=w800','thumb lh3');
 
